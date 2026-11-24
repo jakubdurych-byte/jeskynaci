@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="O mé práci – Štěpánka Durychová. Jak vznikají ručně plstění Jeskyňáčci, jak probíhá objednávka a jak o vlněné výrobky pečovat." />
+    <title>O mé práci &amp; Jak objednat | Jeskyňáčci</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/custom.css?v=6" rel="stylesheet" />
+    <style>
+        .ambient-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+        .section-decor { position: absolute !important; inset: 0 !important; pointer-events: none !important; overflow: hidden !important; z-index: 0 !important; }
+        .scenery-item, .decor-svg { position: absolute !important; pointer-events: none !important; }
+        #mainNav .navbar-nav .nav-item { margin-right: 0 !important; }
+        #mainNav .navbar-nav .nav-item .nav-link { white-space: nowrap; padding: 0.55rem 0.65rem !important; font-size: 0.8rem !important; }
+    </style>
+</head>
+<body id="page-top" data-theme-mode="dynamic" data-active-theme="atelier">
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-bg__gradient"></div>
+        <div class="ambient-bg__glow"></div>
+        <div class="ambient-scenery" id="ambientScenery">
+            <svg class="scenery-item scenery-item--tl" data-parallax="0.12" viewBox="0 0 260 320" fill="none">
+                <path d="M-10 20 Q80 90 140 220" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M35 55 C65 42, 92 58, 72 80 C48 76, 38 62, 35 55 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--mr" data-parallax="-0.16" viewBox="0 0 260 360" fill="none">
+                <path d="M270 310 C200 240, 145 150, 110 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M210 250 C175 255, 155 235, 175 215 C195 220, 208 238, 210 250 Z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--bl" data-parallax="0.18" viewBox="0 0 260 260" fill="none">
+                <path d="M-10 240 Q70 180 155 245" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                <path d="M55 230 L55 170 C55 158, 72 158, 72 170 L72 230" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+                <path d="M25 174 C25 128, 102 128, 102 174 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+        </div>
+        <div class="ambient-bg__spotlight" id="ambientSpotlight"></div>
+        <canvas class="ambient-bg__canvas" id="ambientCanvas"></canvas>
+        <div class="ambient-bg__felt"></div>
+        <div class="ambient-bg__vignette"></div>
+    </div>
+
+    <!-- Navigace -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/JSD.png" alt="Jeskyňáčci – logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Otevřít menu">
+                Menu
+                <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Domů</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doplnky.html">Propisky a Klíčenky</a></li>
+                    <li class="nav-item"><a class="nav-link" href="velikonoce.html">Velikonoce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vanoce.html">Vánoce</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="o-mne.html">O mé práci</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Záhlaví podstránky -->
+    <header class="subpage-hero" data-theme="atelier">
+        <div class="container">
+            <div class="subpage-hero__card reveal">
+                <span class="cozy-pin cozy-pin--tl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--tr" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--bl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--br" aria-hidden="true"></span>
+                <nav class="cozy-breadcrumb" aria-label="Drobečková navigace">
+                    <a href="index.html"><i class="fas fa-house me-1"></i>Domů</a>
+                    <span>/</span>
+                    <span>O mé práci</span>
+                </nav>
+                <h1 class="subpage-hero__title">Příběh mého řemesla</h1>
+                <p class="subpage-hero__subtitle">Jmenuji se Štěpánka Durychová – nahlédněte pod moje ruce do vlněného ateliéru.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- O mé práci (příběh z rozhovoru + časová osa) -->
+    <section class="page-section craft-section pt-3" id="about" data-theme="atelier">
+        <div class="container">
+            <!-- Autorský medailonek z rozhovoru pro Dekorov.cz -->
+            <div class="story-card reveal">
+                <div class="story-card__grid">
+                    <div class="story-card__badge-col">
+                        <a class="js-lightbox" href="assets/img/dekorov/fb-profile.jpg" data-gallery="dilna" data-title="Ručně kreslený návrh loga Jeskyňáčci – Štěpánka Durychová">
+                            <img class="story-card__sketch" src="assets/img/dekorov/fb-profile.jpg" alt="Kreslené logo Jeskyňáčci ŠD" loading="lazy" />
+                        </a>
+                        <span class="story-card__hours"><i class="fas fa-clock"></i> 5–10 hodin na postavu</span>
+                    </div>
+                    <div class="story-card__content">
+                        <span class="cta-card__motto">Ze srdce a s úctou k řemeslu</span>
+                        <h2 class="story-card__title">Kdo stojí za pohádkovými Jeskyňáčky?</h2>
+                        <p class="story-card__text">
+                            Jmenuji se <strong>Štěpánka Durychová</strong>, jsem maminkou čtyř dětí a rukodělné tvorbě se věnuji každou volnou chvíli. Moji <strong>Jeskyňáčci</strong>, skřítci, čarodějky i zvířátka vznikají zcela od nuly v mém domácím ateliéru. Kromě <strong>suchého plstění ovčí vlny</strong> a <strong>háčkování</strong> tvořím autorské postavy speciální kombinovanou technikou – od pevné drátěné kostry, přes vrstvenou vatu se směsí škrobu a lepidla, až po ručně modelované hlavičky z vypékané polymerové hmoty <strong>bez jakýchkoliv forem či odlitků</strong>.
+                        </p>
+                        <blockquote class="story-quote">
+                            „Mám ráda originály a ne sériovou výrobu – radost z hračky či dekorace, kterou nikdo jiný mít nebude, je k nezaplacení. Chtěla bych si prorazit vlastní cestu a něco vybudovat a dokázat, aby mohly jednou děti říct: ‚To dělala moje máma.‘“
+                        </blockquote>
+                        <div class="technique-pill-list" aria-label="Používané techniky a materiály">
+                            <span class="technique-pill"><i class="fas fa-feather-pointed"></i> Suché plstění merino vlny</span>
+                            <span class="technique-pill"><i class="fas fa-hands"></i> Polymerová hmota bez forem</span>
+                            <span class="technique-pill"><i class="fas fa-layer-group"></i> Vrstvená vata &amp; drátěná kostra</span>
+                            <span class="technique-pill"><i class="fas fa-paintbrush"></i> Ruční malba akrylem</span>
+                            <span class="technique-pill"><i class="fas fa-leaf"></i> Pravý mech, dřevo &amp; ulity z lesa</span>
+                            <span class="technique-pill"><i class="fas fa-ring"></i> Háčkované doplňky a juta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <span class="section-tag"><i class="fas fa-camera me-1"></i> Nahlédněte do dílny</span>
+                <h2 class="section-heading text-uppercase">Jak tvořím krok za krokem</h2>
+                <h3 class="section-subheading">Kliknutím na kterékoliv kulaté okénko si zvětšíte fotku přímo z tvorby</h3>
+            </div>
+            <ul class="timeline">
+                <li class="reveal">
+                    <a class="timeline-image js-lightbox" href="assets/img/about/full-1.jpg" data-gallery="dilna" data-title="Přírodní ovčí vlna a plstící jehly" aria-label="Zvětšit fotku z dílny: Přírodní ovčí vlna a plstící jehly">
+                        <img class="rounded-circle img-fluid" src="assets/img/about/1.jpg" alt="Ručně plstěné postavy" loading="lazy" />
+                        <span class="timeline-image__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </a>
+                    <div class="timeline-panel">
+                        <div class="timeline-card js-tilt">
+                            <div class="timeline-heading"><h4 class="subheading">Suché plstění a vrstvení</h4></div>
+                            <div class="timeline-body"><p>Věnuji se tvorbě originálních postav technikou suchého plstění (jehlování) i vrstvením vaty se škrobem na drátěnou kostru. Každá vrstva musí důkladně proschnout a vyžaduje hodiny trpělivé práce.</p></div>
+                        </div>
+                    </div>
+                </li>
+                <li class="reveal timeline-inverted">
+                    <a class="timeline-image js-lightbox" href="assets/img/about/full-2.jpg" data-gallery="dilna" data-title="Zrození nových postaviček na plstící podložce" aria-label="Zvětšit fotku z dílny: Zrození nových postaviček">
+                        <img class="rounded-circle img-fluid" src="assets/img/about/2A.jpg" alt="100% ruční výroba" loading="lazy" />
+                        <span class="timeline-image__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </a>
+                    <div class="timeline-panel">
+                        <div class="timeline-card js-tilt">
+                            <div class="timeline-heading"><h4 class="subheading">100% ruční výroba bez forem</h4></div>
+                            <div class="timeline-body"><p>Každá hlavička i tělíčko vzniká od základu ručně v mých prstech – nepoužívám žádné formy, šablony ani odlitky. I kdybych tvořila dvě podobné postavy, nikdy nebudou zcela stejné.</p></div>
+                        </div>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <a class="timeline-image js-lightbox" href="assets/img/about/full-3.jpg" data-gallery="dilna" data-title="Pečlivé tvarování těla a výrazu lesní bytosti" aria-label="Zvětšit fotku z dílny: Pečlivé tvarování těla a výrazu">
+                        <img class="rounded-circle img-fluid" src="assets/img/about/3A.jpg" alt="Přírodní materiály" loading="lazy" />
+                        <span class="timeline-image__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </a>
+                    <div class="timeline-panel">
+                        <div class="timeline-card js-tilt">
+                            <div class="timeline-heading"><h4 class="subheading">Dar lesa a přírodní materiály</h4></div>
+                            <div class="timeline-body"><p>Miluji procházky přírodou, odkud si nosím mech, dřevěná kolečka, šišky či prázdné šnečí ulity. Spolu s ovčí vlnou a jutou dávají každému Jeskyňáčkovi skutečnou vůni a kouzlo lesa.</p></div>
+                        </div>
+                    </div>
+                </li>
+                <li class="reveal timeline-inverted">
+                    <a class="timeline-image js-lightbox" href="assets/img/about/full-4.jpg" data-gallery="dilna" data-title="Důraz na detail – svítící zimní dekorace se sněhuláčkem" aria-label="Zvětšit fotku z dílny: Svítící zimní dekorace">
+                        <img class="rounded-circle img-fluid" src="assets/img/about/4A.jpg" alt="Důraz na detail" loading="lazy" />
+                        <span class="timeline-image__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </a>
+                    <div class="timeline-panel">
+                        <div class="timeline-card js-tilt">
+                            <div class="timeline-heading"><h4 class="subheading">Důraz na výraz a mimiku</h4></div>
+                            <div class="timeline-body"><p>Zaměřuji se na živý pohled, drobné vrásky, špičatá ouška a ruční malbu akrylovými barvami, díky kterým postavičky doslova ožívají před očima.</p></div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Nová fotogalerie ze zákulisí tvorby (z Facebooku a rozhovoru) -->
+            <div class="text-center reveal mt-5 pt-3">
+                <span class="section-tag"><i class="fas fa-wand-magic-sparkles me-1"></i> Zákulisí z Facebooku</span>
+                <h2 class="section-heading text-uppercase">Jak se rodí Jeskyňáčci na pracovním stole</h2>
+                <h3 class="section-subheading">Autentické momentky z modelování hlaviček, tvarování koster a malování</h3>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-5.jpg" data-gallery="dilna" data-title="Ručně modelované hlavičky z polymerové hmoty připravené k vypékání">
+                            <img src="assets/img/dekorov/fb-5.jpg" alt="Modelování hlaviček Jeskyňáčků" loading="lazy" />
+                            <span class="craft-card__badge">1. Modelování</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Modelování hlaviček</h3>
+                            <p class="craft-card__meta">Každý obličej a uši tvaruji ručně bez forem</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-11.jpg" data-gallery="dilna" data-title="Drátěná konstrukce obalená vrstvenou vatou se směsí škrobu a lepidla">
+                            <img src="assets/img/dekorov/fb-11.jpg" alt="Tvarování kostry postavy s holí" loading="lazy" />
+                            <span class="craft-card__badge">2. Kostra a vata</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Drátěná kostra &amp; vata</h3>
+                            <p class="craft-card__meta">Základ postavy z drátu, alobalu a škrobené vaty</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-6.jpg" data-gallery="dilna" data-title="Pracovní stůl – postupné schnutí tělíček a kompletace s hlavičkami">
+                            <img src="assets/img/dekorov/fb-6.jpg" alt="Pracovní stůl při výrobě Jeskyňáčků" loading="lazy" />
+                            <span class="craft-card__badge">3. Kompletace</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Pohled na pracovní stůl</h3>
+                            <p class="craft-card__meta">Spojení tělíček, ručiček a upečených hlaviček</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-1.jpg" data-gallery="dilna" data-title="Ruční malba detailů akrylovými barvami přímo v dlani">
+                            <img src="assets/img/dekorov/fb-1.jpg" alt="Ručně malovaný Jeskyňáček v dlani" loading="lazy" />
+                            <span class="craft-card__badge">4. Ruční malba</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Malování akrylem</h3>
+                            <p class="craft-card__meta">Oživení pohledu a stínování v dlani</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-10.jpg" data-gallery="dilna" data-title="Usazení Jeskyňáčků na dřevěná kolečka s lesním mechem, šiškou a šnečími ulitami">
+                            <img src="assets/img/dekorov/fb-10.jpg" alt="Jeskyňáčci v mechu se šnečími ulitami" loading="lazy" />
+                            <span class="craft-card__badge">5. Lesní aranžmá</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Mech a šnečí ulity</h3>
+                            <p class="craft-card__meta">Aranžování na dřevěná kolečka s dary lesa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/dekorov/fb-2.jpg" data-gallery="dilna" data-title="Hotová rodinka Jeskyňáčků v jutových šatech s hříbky a muchomůrkami">
+                            <img src="assets/img/dekorov/fb-2.jpg" alt="Hotová rodinka Jeskyňáčků" loading="lazy" />
+                            <span class="craft-card__badge">6. Hotové dílo</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Hotová rodinka</h3>
+                            <p class="craft-card__meta">Připravená vykouzlit úsměv u Vás doma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vyšívaný předěl -->
+    <div class="stitch-divider" aria-hidden="true">
+        <span class="stitch-divider__line"></span>
+        <span class="stitch-divider__icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+        <span class="stitch-divider__line"></span>
+    </div>
+
+    <!-- Jak probíhá objednávka & Časté dotazy -->
+    <section class="page-section craft-section" id="jak-objednat" data-theme="atelier">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-tag"><i class="fas fa-box-open me-1"></i> Od nápadu až k Vám domů</span>
+                <h2 class="section-heading text-uppercase">Jak vzniká Váš Jeskyňáček</h2>
+                <h3 class="section-subheading">Jednoduchá cesta k Vašemu originálnímu kousku</h3>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-lg-3 col-sm-6 reveal">
+                    <div class="step-card js-tilt">
+                        <span class="step-card__num">1</span>
+                        <div class="step-card__icon"><i class="fas fa-comment-dots"></i></div>
+                        <h4>Napište mi představu</h4>
+                        <p>Vyberte si postavičku či doplněk z galerie, nebo mi napište vlastní přání přes formulář, e-mail či telefon.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal">
+                    <div class="step-card js-tilt">
+                        <span class="step-card__num">2</span>
+                        <div class="step-card__icon"><i class="fas fa-palette"></i></div>
+                        <h4>Domluvíme detaily</h4>
+                        <p>Společně doladíme barvy vlny, velikost, doplňky i cenu a termín, aby vše přesně odpovídalo Vaší představě.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal">
+                    <div class="step-card js-tilt">
+                        <span class="step-card__num">3</span>
+                        <div class="step-card__icon"><i class="fas fa-hands-holding-circle"></i></div>
+                        <h4>Ruční tvoření</h4>
+                        <p>Pustím se do plstění. Před dokončením Vám pošlu fotku hotového výtvoru ke schválení, zda je vše podle přání.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal">
+                    <div class="step-card js-tilt">
+                        <span class="step-card__num">4</span>
+                        <div class="step-card__icon"><i class="fas fa-gift"></i></div>
+                        <h4>Dárkové balení</h4>
+                        <p>Každý kousek pečlivě zabalím do dárkové krabičky nebo obalu s pečetí Jeskyňáčků a bezpečně odešlu k Vám.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-wrapper reveal">
+                <h3 class="faq-heading text-center">Časté dotazy a péče o výrobky</h3>
+                <div class="accordion craft-accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h4 class="accordion-header" id="faqHead1">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+                                <i class="fas fa-clock me-2"></i> Jak dlouho trvá výroba postavičky na zakázku?
+                            </button>
+                        </h4>
+                        <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHead1" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Hotové kousky a propisky odesílám zpravidla obratem (do 2–3 pracovních dnů). U výroby postavičky na zakázku záleží na její složitosti – obvykle tvorba trvá <strong>5 až 10 dní</strong>. Pokud spěcháte na dárek k narozeninám či svátku, napište mi a ráda Vám vyjdu vstříc.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h4 class="accordion-header" id="faqHead2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                                <i class="fas fa-feather-pointed me-2"></i> Jak se o plstěné výrobky správně starat?
+                            </button>
+                        </h4>
+                        <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHead2" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Plstěné postavičky jsou interiérové dekorace z přírodní ovčí vlny. Nesvědčí jim praní ve vodě ani přímé vlhko. Prach z nich snadno odstraníte jemným ofouknutím, měkkým štětečkem nebo lepicím válečkem na oblečení.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h4 class="accordion-header" id="faqHead3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                                <i class="fas fa-gift me-2"></i> Dostanu výrobek v dárkovém balení a lze u propisek vyměnit náplň?
+                            </button>
+                        </h4>
+                        <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHead3" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Ano! Menší skřítky a doplňky dodávám v dárkové krabičce s průhledným okénkem a originální nálepkou <em>„Úsměv na tváři Jeskyňáček vytváří“</em>. Zdobené propisky mají vyměnitelnou tuhu a v dárkovém setu s klíčenkou najdete i náhradní náplň.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h4 class="accordion-header" id="faqHead4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                                <i class="fas fa-wand-magic-sparkles me-2"></i> Z čeho přesně jsou Jeskyňáčci vyrobeni a tvoříte i na přání podle fotky?
+                            </button>
+                        </h4>
+                        <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHead4" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Kromě postaviček plstěných ze 100% ovčí vlny (merino) vyrábím Jeskyňáčky a větší pohádkové bytosti kombinovanou technikou: pevná drátěná kostra, vrstvená vata se směsí škrobu a lepidla, ručně modelované hlavičky z vypékané polymerové hmoty (bez forem), akrylové barvy, umělá kožešina, juta a přírodní mech, dřevo či šnečí ulity. Velmi ráda Vám vytvořím postavičku nebo zvířátko na zakázku přesně podle Vaší představy či fotografie.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rozhovor + telefon -->
+    <div class="cta-band" data-theme="atelier">
+        <div class="container">
+            <div class="cta-card reveal">
+                <img class="cta-card__mascot" src="assets/img/mascot.png" alt="Maskot Jeskyňáček" loading="lazy" />
+                <span class="cta-card__motto">„Úsměv na tváři Jeskyňáček vytváří“</span>
+                <p class="cta-card__label">Přečtěte si celý rozhovor o mé tvorbě nebo mi rovnou napište</p>
+                <div class="cta-card__actions">
+                    <a class="btn btn-craft-outline btn-xl text-uppercase" href="https://dekorov.cz/2026/03/12/rozhovor-mali-muzicci-vas-prekvapi-svou-roztomilosti-pohadkove-bytosti-pod-nazvem-jeskynacci/" target="_blank" rel="noopener">
+                        <i class="fas fa-book-open me-2"></i>Přečíst rozhovor na Dekorov.cz
+                    </a>
+                    <a class="btn btn-primary btn-xl text-uppercase" href="kontakt.html">
+                        <i class="fas fa-paper-plane me-2"></i>Přejít na kontakt
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patička -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center text-center">
+                <div class="col-lg-4 text-lg-start">&copy; Jeskyňáčci 2026 &bull; Štěpánka Durychová</div>
+                <div class="col-lg-4 my-3 my-lg-0">
+                    <a class="btn btn-social mx-2" href="#!" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.facebook.com/sadrovky?locale=cs_CZ" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.tiktok.com/@jeskyci.d" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a class="footer-link" href="https://mv.gov.cz/gdpr/clanek/zasady-zpracovani-osobnich-udaju.aspx">Zásady ochrany osobních údajů</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Přepínač témat -->
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-switcher__btn" id="themeSwitcherToggle" type="button" aria-expanded="false" aria-label="Změnit barevné téma stránky">
+            <i class="fas fa-palette"></i>
+            <span class="theme-switcher__label" id="currentThemeLabel">Živý les</span>
+        </button>
+        <div class="theme-switcher__menu" id="themeSwitcherMenu" role="menu" aria-label="Výběr barevného tématu">
+            <div class="theme-switcher__header">Barevná atmosféra</div>
+            <button class="theme-option is-active" type="button" data-select-theme="dynamic">
+                <span class="theme-option__swatch theme-option__swatch--dynamic"></span>
+                <span class="theme-option__text"><strong>Živý les</strong><small>Podle aktuální kolekce</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="cinnamon-hearth">
+                <span class="theme-option__swatch theme-option__swatch--cinnamon"></span>
+                <span class="theme-option__text"><strong>Skořice a krb</strong><small>Hřejivý dřevěný ateliér</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="deep-forest">
+                <span class="theme-option__swatch theme-option__swatch--forest"></span>
+                <span class="theme-option__text"><strong>Hluboký hvozd</strong><small>Sytá smaragdová zeleň</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="warm-moss">
+                <span class="theme-option__swatch theme-option__swatch--moss"></span>
+                <span class="theme-option__text"><strong>Mech a dřevo</strong><small>Teplý přírodní olivový tón</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="spring-meadow">
+                <span class="theme-option__swatch theme-option__swatch--meadow"></span>
+                <span class="theme-option__text"><strong>Jarní mýtina</strong><small>Jemná šalvějová s kvítky</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="christmas-magic">
+                <span class="theme-option__swatch theme-option__swatch--christmas"></span>
+                <span class="theme-option__text"><strong>Vánoční světnička</strong><small>Sváteční smrková s vločkami</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="night-magic">
+                <span class="theme-option__swatch theme-option__swatch--night"></span>
+                <span class="theme-option__text"><strong>Lucerna v lese</strong><small>Tmavý večerní les se světluškami</small></span>
+            </button>
+        </div>
+    </div>
+
+    <a href="#page-top" class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Lightbox -->
+    <div class="craft-lightbox modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true" aria-labelledby="lightboxTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="lightbox-stage">
+                    <button class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" type="button" aria-label="Předchozí fotka">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <img class="img-fluid" id="lightboxImage" src="" alt="" />
+                    <button class="lightbox-nav lightbox-nav--next" id="lightboxNext" type="button" aria-label="Další fotka">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="lightbox-footer">
+                    <span class="lightbox-counter" id="lightboxCounter"></span>
+                    <h2 class="text-uppercase" id="lightboxTitle"></h2>
+                    <div class="modal-actions mt-3">
+                        <button class="btn btn-primary btn-xl text-uppercase" id="lightboxInquireBtn" type="button">
+                            <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js?v=6"></script>
+</body>
+</html>

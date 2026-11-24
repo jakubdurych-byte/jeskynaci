@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Jarní a velikonoční kolekce Jeskyňáčků – ručně plstění zajíčci, káčátka a velikonoční dekorace z ovčí vlny." />
+    <title>Velikonoce – Jarní kolekce | Jeskyňáčci</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/custom.css?v=6" rel="stylesheet" />
+    <style>
+        .ambient-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+        .section-decor { position: absolute !important; inset: 0 !important; pointer-events: none !important; overflow: hidden !important; z-index: 0 !important; }
+        .scenery-item, .decor-svg { position: absolute !important; pointer-events: none !important; }
+        #mainNav .navbar-nav .nav-item { margin-right: 0 !important; }
+        #mainNav .navbar-nav .nav-item .nav-link { white-space: nowrap; padding: 0.55rem 0.65rem !important; font-size: 0.8rem !important; }
+    </style>
+</head>
+<body id="page-top" data-theme-mode="dynamic" data-active-theme="easter">
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-bg__gradient"></div>
+        <div class="ambient-bg__glow"></div>
+        <div class="ambient-scenery" id="ambientScenery">
+            <svg class="scenery-item scenery-item--tl" data-parallax="0.12" viewBox="0 0 260 320" fill="none">
+                <path d="M-10 20 Q80 90 140 220" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M35 55 C65 42, 92 58, 72 80 C48 76, 38 62, 35 55 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--mr" data-parallax="-0.16" viewBox="0 0 260 360" fill="none">
+                <path d="M270 310 C200 240, 145 150, 110 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M210 250 C175 255, 155 235, 175 215 C195 220, 208 238, 210 250 Z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--bl" data-parallax="0.18" viewBox="0 0 260 260" fill="none">
+                <path d="M-10 240 Q70 180 155 245" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                <path d="M55 230 L55 170 C55 158, 72 158, 72 170 L72 230" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+                <path d="M25 174 C25 128, 102 128, 102 174 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+        </div>
+        <div class="ambient-bg__spotlight" id="ambientSpotlight"></div>
+        <canvas class="ambient-bg__canvas" id="ambientCanvas"></canvas>
+        <div class="ambient-bg__felt"></div>
+        <div class="ambient-bg__vignette"></div>
+    </div>
+
+    <!-- Navigace -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/JSD.png" alt="Jeskyňáčci – logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Otevřít menu">
+                Menu
+                <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Domů</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doplnky.html">Propisky a Klíčenky</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="velikonoce.html">Velikonoce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vanoce.html">Vánoce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="o-mne.html">O mé práci</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Záhlaví podstránky -->
+    <header class="subpage-hero" data-theme="easter">
+        <div class="container">
+            <div class="subpage-hero__card reveal">
+                <span class="cozy-pin cozy-pin--tl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--tr" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--bl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--br" aria-hidden="true"></span>
+                <nav class="cozy-breadcrumb" aria-label="Drobečková navigace">
+                    <a href="index.html"><i class="fas fa-house me-1"></i>Domů</a>
+                    <span>/</span>
+                    <span>Velikonoce</span>
+                </nav>
+                <h1 class="subpage-hero__title">Jarní a Velikonoční kolekce</h1>
+                <p class="subpage-hero__subtitle">Ručně plstění zajíčci, káčátka a jarní dekorace, které přinesou jaro do Vašeho domova.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Velikonoce -->
+    <section class="page-section craft-section pt-3" id="velikonoce" data-theme="easter">
+        <div class="section-decor" aria-hidden="true">
+            <svg class="decor-svg decor-svg--tl" viewBox="0 0 220 220" fill="none">
+                <path d="M105 42 C74 42, 56 88, 56 122 C56 154, 76 174, 105 174 C134 174, 154 154, 154 122 C154 88, 136 42, 105 42 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M62 102 L78 90 L94 102 L110 90 L126 102 L146 90" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="decor-svg decor-svg--tr" viewBox="0 0 220 220" fill="none">
+                <path d="M45 185 Q100 115 162 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="78" cy="132" rx="9" ry="14" transform="rotate(-25 78 132)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"/>
+                <ellipse cx="116" cy="112" rx="9" ry="14" transform="rotate(35 116 112)" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v1.jpg" data-gallery="velikonoce" data-title="Zajíček Spinkáček" aria-label="Zvětšit fotku: Zajíček Spinkáček">
+                            <img src="assets/img/velikonoce/v1.jpg" alt="Zajíček Spinkáček" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Zajíček Spinkáček</h3>
+                            <p class="craft-card__meta">Spící ušáček na plstěné kraslici v mechu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v2.jpg" data-gallery="velikonoce" data-title="Bílý ušáček s beruškou" aria-label="Zvětšit fotku: Bílý ušáček s beruškou">
+                            <img src="assets/img/velikonoce/v2.jpg" alt="Bílý ušáček s beruškou" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Bílý ušáček s beruškou</h3>
+                            <p class="craft-card__meta">Jemný zajíček s malou beruškou pro štěstí</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v3.jpg" data-gallery="velikonoce" data-title="Velikonoční pomocník" aria-label="Zvětšit fotku: Velikonoční pomocník">
+                            <img src="assets/img/velikonoce/v3.jpg" alt="Velikonoční pomocník" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Velikonoční pomocník</h3>
+                            <p class="craft-card__meta">Veselý společník do jarní výzdoby</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v4.jpg" data-gallery="velikonoce" data-title="Žluté káčátko" aria-label="Zvětšit fotku: Žluté káčátko">
+                            <img src="assets/img/velikonoce/v4.jpg" alt="Žluté káčátko" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Žluté káčátko</h3>
+                            <p class="craft-card__meta">Hebké sluníčkové mláďátko z vlny</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v5.jpg" data-gallery="velikonoce" data-title="Zajíček s kytičkou" aria-label="Zvětšit fotku: Zajíček s kytičkou">
+                            <img src="assets/img/velikonoce/v5.jpg" alt="Zajíček s kytičkou" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Zajíček s kytičkou</h3>
+                            <p class="craft-card__meta">Posel jara s drobným kvítkem</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media js-lightbox" href="assets/img/velikonoce/v6.jpg" data-gallery="velikonoce" data-title="Velký vajíčkový král" aria-label="Zvětšit fotku: Velký vajíčkový král">
+                            <img src="assets/img/velikonoce/v6.jpg" alt="Velký vajíčkový král" loading="lazy" />
+                            <span class="craft-card__badge craft-card__badge--spring">Jarní edice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Velký vajíčkový král</h3>
+                            <p class="craft-card__meta">Dominanta velikonočního stolu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kam dál -->
+    <div class="cta-band" data-theme="easter">
+        <div class="container">
+            <div class="cta-card reveal">
+                <img class="cta-card__mascot" src="assets/img/mascot.png" alt="Maskot Jeskyňáček" loading="lazy" />
+                <span class="cta-card__motto">Jarní radost</span>
+                <p class="cta-card__label">Chcete si objednat velikonoční dekoraci, nebo se podívat na Vánoce?</p>
+                <div class="cta-card__actions">
+                    <a class="btn btn-primary btn-xl text-uppercase" href="kontakt.html?poptavka=Velikono%C4%8Dn%C3%AD%20kolekce#contact">
+                        <i class="fas fa-heart me-2"></i>Poptat jarní dekoraci
+                    </a>
+                    <a class="btn btn-craft-outline btn-xl text-uppercase" href="vanoce.html">
+                        <i class="fas fa-snowflake me-2"></i>Další kolekce: Vánoce
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patička -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center text-center">
+                <div class="col-lg-4 text-lg-start">&copy; Jeskyňáčci 2026 &bull; Štěpánka Durychová</div>
+                <div class="col-lg-4 my-3 my-lg-0">
+                    <a class="btn btn-social mx-2" href="#!" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.facebook.com/sadrovky?locale=cs_CZ" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.tiktok.com/@jeskyci.d" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a class="footer-link" href="https://mv.gov.cz/gdpr/clanek/zasady-zpracovani-osobnich-udaju.aspx">Zásady ochrany osobních údajů</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Přepínač témat -->
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-switcher__btn" id="themeSwitcherToggle" type="button" aria-expanded="false" aria-label="Změnit barevné téma stránky">
+            <i class="fas fa-palette"></i>
+            <span class="theme-switcher__label" id="currentThemeLabel">Živý les</span>
+        </button>
+        <div class="theme-switcher__menu" id="themeSwitcherMenu" role="menu" aria-label="Výběr barevného tématu">
+            <div class="theme-switcher__header">Barevná atmosféra</div>
+            <button class="theme-option is-active" type="button" data-select-theme="dynamic">
+                <span class="theme-option__swatch theme-option__swatch--dynamic"></span>
+                <span class="theme-option__text"><strong>Živý les</strong><small>Podle aktuální kolekce</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="cinnamon-hearth">
+                <span class="theme-option__swatch theme-option__swatch--cinnamon"></span>
+                <span class="theme-option__text"><strong>Skořice a krb</strong><small>Hřejivý dřevěný ateliér</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="deep-forest">
+                <span class="theme-option__swatch theme-option__swatch--forest"></span>
+                <span class="theme-option__text"><strong>Hluboký hvozd</strong><small>Sytá smaragdová zeleň</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="warm-moss">
+                <span class="theme-option__swatch theme-option__swatch--moss"></span>
+                <span class="theme-option__text"><strong>Mech a dřevo</strong><small>Teplý přírodní olivový tón</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="spring-meadow">
+                <span class="theme-option__swatch theme-option__swatch--meadow"></span>
+                <span class="theme-option__text"><strong>Jarní mýtina</strong><small>Jemná šalvějová s kvítky</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="christmas-magic">
+                <span class="theme-option__swatch theme-option__swatch--christmas"></span>
+                <span class="theme-option__text"><strong>Vánoční světnička</strong><small>Sváteční smrková s vločkami</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="night-magic">
+                <span class="theme-option__swatch theme-option__swatch--night"></span>
+                <span class="theme-option__text"><strong>Lucerna v lese</strong><small>Tmavý večerní les se světluškami</small></span>
+            </button>
+        </div>
+    </div>
+
+    <a href="#page-top" class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Lightbox -->
+    <div class="craft-lightbox modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true" aria-labelledby="lightboxTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="lightbox-stage">
+                    <button class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" type="button" aria-label="Předchozí fotka">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <img class="img-fluid" id="lightboxImage" src="" alt="" />
+                    <button class="lightbox-nav lightbox-nav--next" id="lightboxNext" type="button" aria-label="Další fotka">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="lightbox-footer">
+                    <span class="lightbox-counter" id="lightboxCounter"></span>
+                    <h2 class="text-uppercase" id="lightboxTitle"></h2>
+                    <div class="modal-actions mt-3">
+                        <button class="btn btn-primary btn-xl text-uppercase" id="lightboxInquireBtn" type="button">
+                            <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Reklamní stránka" />
+        <meta name="author" content="Hmmm" />
+        <title>Jeskyňáčci</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+    /* Vynucená průhlednost při startu */
+    #mainNav {
+        background-color: transparent !important;
+        transition: background-color 0.3s ease-in-out !important;
+        padding-top: 1.5rem !important; /* Trochu víc místa nahoře */
+        padding-bottom: 1.5rem !important;
+    }
+
+    /* Vynucená barva při scrollu */
+    #mainNav.navbar-shrink {
+        background-color: #434343 !important; /* Tvoje zelená */
+        padding-top: 0.5rem !important; /* Zmenšení navbaru při scrollu */
+        padding-bottom: 0.5rem !important;
+    }
+
+    /* Bílé texty, aby byly vidět na pozadí jeskyně */
+    #mainNav .nav-link, #mainNav .navbar-brand {
+        color: white !important;
+    }
+            /* Color Flow pro sekci Doplňky */
+    .color-flow-sekce {
+        background: linear-gradient(#92D690, #799444, #92D690);
+        background-size: 100% 100%;
+        animation: gradientFlow 15s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .color-flow-sekce .section-heading {
+        color: #ffffff !important;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    }
+            /* Color Flow pro sekci NABÍDKA (Services) */
+    .color-flow-services {
+        /* Tady jsem namíchal svěží jarní barvy: světle zelená, jemně žlutá a bílá */
+        background: linear-gradient(#92D690, #799444, #92D690);
+        background-size: 100% 100%;
+        animation: gradientFlow 12s ease infinite; /* Trochu rychlejší pohyb */
+        padding: 100px 0;
+    }
+
+    /* Pokud jsou ikony a texty v sekci Services černé, přidáme jim trochu kontrastu */
+    .color-flow-services .section-heading {
+        color: #333 !important;
+        text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+    }
+
+    .color-flow-services .text-muted {
+        color: #4a4a4a !important; /* Aby šedý text na světlém gradientu nezmizel */
+    }
+            /* Color Flow pro sekci PORTFOLIO (Velikonoce) */
+    .color-flow-portfolio {
+        /* Barvy: jemná růžová, světle modrá, jarní zelená, krémová */
+        background: linear-gradient(#92D690, #799444, #92D690);
+        background-size: 100% 100%;
+        animation: gradientFlow 18s ease infinite; /* Velmi pomalý, uklidňující pohyb */
+    }
+
+    /* Úprava textů pro lepší čitelnost na světlém pozadí */
+    .color-flow-portfolio .section-heading {
+        color: #4a4a4a !important;
+        text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .color-flow-portfolio .section-subheading {
+        color: #6c757d !important;
+    }
+
+    /* Aby bílé karty s popisky pod fotkami (caption) měly hezký stín na gradientu */
+    .color-flow-portfolio .portfolio-caption {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+            /* Color Flow pro VELIKONOCE */
+    .color-flow-velikonoce {
+        /* Barvy: Jarní žlutá, Mentolová, Světle zelená, Krémová */
+        background: linear-gradient(#92D690, #799444, #92D690);
+        background-size: 100% 100%;
+        animation: gradientFlow 15s ease infinite;
+    }
+
+    /* Aby ty bílé rámečky pod zajíčky na tom gradientu hezky seděly */
+    .color-flow-velikonoce .portfolio-item {
+        background-color: transparent;
+    }
+
+    .color-flow-velikonoce .portfolio-caption {
+        background-color: #ffffff; /* Bílá podklad pro text pod fotkou */
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Jemný stín, aby to "vylezlo" z pozadí */
+    }
+
+    /* Nadpis sekce */
+    .color-flow-velikonoce .section-heading {
+        color: #5d4037 !important; /* Čokoládově hnědá pro přírodní nádech */
+        text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+    }
+            /* Color Flow pro sekci O NÁS (About) */
+    .color-flow-about {
+        /* Barvy: Velmi světle šedá, perleťová, krémová, jemně stříbrná */
+        background: linear-gradient(#92D690, #799444, #92D690);
+        background-size: 100% 100%;
+        animation: gradientFlow 20s ease infinite; /* Velmi pomalý pohyb, aby nerušil čtení textu */
+    }
+
+    /* Úprava čáry uprostřed časové osy (aby byla vidět na gradientu) */
+    .color-flow-about .timeline:before {
+        background-color: #dee2e6; /* Světle šedá čára */
+    }
+
+    /* Kruhy s obrázky na časové ose - přidáme jim jemný stín */
+    .color-flow-about .timeline-image {
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        border: 4px solid #ffffff !important;
+    }
+
+    /* Textové bubliny (panel body) */
+    .color-flow-about .timeline-panel {
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.4); /* Poloprůhledné bílé pozadí pod textem */
+        border-radius: 15px;
+    }
+            
+</style>
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#page-top">
+    <img src="assets/img/JSD.png" alt="Jeskyňáčci Logo" style="height: 4rem;">
+</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="#services">nabídky&nbsp;</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#doplnky">Propisky a Klíčenky</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#velikonoce">Velikonoce</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">O mé práci<br>
+                        </a></li>
+                        <li class="nav-item"></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Kontakt&nbsp;</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container">
+                <div class="masthead-subheading">&nbsp;</div>
+                <div class="masthead-heading text-uppercase"></div>
+            </div>
+        </header>
+        <!-- Services-->
+        <section class="page-section color-flow-services" id="services">
+            <div class="container">
+              <div class="text-center">
+                    <div class="text-center">
+    <h2 class="section-heading text-uppercase" style="color: #000000 !important;">Nabídky</h2>
+    
+    <h3 class="section-subheading" style="color: #ffffff !important; opacity: 1;">Každý kus je originální žádný není stejný   </h3>
+</div>
+                </div>
+                <div class="row text-center">
+                  <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-pencil-ruler fa-stack-1x fa-inverse"></i>
+                        </span>
+                    <h4 class="my-3" style="color: #000000 !important;">Výroba na zakázku</h4>
+<p style="color: #ffffff !important; opacity: 1;">Vše je o domluvě. Jsem připravena vdechnout život Vašim představám a vytvořit postavičku přesně podle vašich přání.</p>
+                  </div>
+                    <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-comments fa-stack-1x fa-inverse"></i>
+                        </span>
+                        <h4 class="my-3" style="color: #000000 !important;">Rychlá komunikace&nbsp;&nbsp;</h4>
+<p style="color: #ffffff !important; opacity: 1;">Odpovídám rychle a ráda s Vámi proberu každý detail. Vaše spokojenost s výsledným dílem je pro mě prioritou.</p>
+                  </div>
+                  <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-shopping-cart fa-stack-1x fa-inverse"></i>
+                        </span>
+                    <h4 class="my-3" style="color: #000000 !important;">Výběr z portfolia</h4>
+                      <p style="color: #ffffff !important; opacity: 1;">Prohlédněte si mé dosavadní práce. Vybrané kousky si můžete ihned zakoupit, nebo se domluvit na výrobě podobných. Každý kus je však originál a má svou duši, proto nikdy nebudou úplně identické.</p>
+                  </div>
+                </div>
+            </div>
+        </section>
+        <!-- Portfolio Grid-->
+<section class="page-section color-flow-portfolio" id="portfolio" style="padding: 100px 0;">
+    <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase" style="color: #000000 !important;">Portfolio</h2>
+                    <h3 class="section-subheading" style="color: #ffffff !important; opacity: 1;">Zde jsou mé nejlepší výtvory</h3>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 1-->
+                        <div class="portfolio-item">
+                          <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/1.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Jeskyňáček</div>
+</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 2-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/2.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Oblačný Mopsík</div>
+</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 3-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                               <img class="img-fluid" src="assets/img/portfolio/3.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Tančící kočky</div>
+</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
+                        <!-- Portfolio item 4-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal4">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/4.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Zimní dáma</div>
+</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4 mb-sm-0">
+                        <!-- Portfolio item 5-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/5.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Skřítek</div>
+</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <!-- Portfolio item 6-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/6.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Vánoční Stitch</div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- propisky a klíčenky-->
+       <section class="page-section color-flow-sekce" id="doplnky" style="padding: 100px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase" style="color: #000000 !important;">Propisky a Klíčenky</h2>
+            <h3 class="section-subheading" style="color: #ffffff !important; opacity: 1;">Drobnosti pro radost i každodenní použití.</h3>
+        </div>
+        <div class="row justify-content-center">
+            
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal1">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d1.jpg" alt="Propiska 1" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Tulipánový sen</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal2">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d2.jpg" alt="Propiska 2" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Zvířecí parta</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal3">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d3.jpg" alt="Propiska 3" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Včelí království</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal4">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d4.jpg" alt="Propiska 4" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Květinový skřítek</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal5">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d5.jpg" alt="Klíčenka 1" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Modrý paprsek</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal6">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d6.jpg" alt="Klíčenka 2" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Sluníčkový kamarád</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal7">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d7.jpg" alt="Klíčenka 3" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Balení propisek</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="doplnky-item">
+                    <a class="doplnky-link" data-bs-toggle="modal" href="#doplnkyModal8">
+                        <div class="doplnky-hover"></div>
+                        <img class="img-fluid" src="assets/img/doplnky/d8.jpg" alt="Klíčenka 4" />
+                    </a>
+                    <div class="doplnky-caption text-center p-3 bg-white">
+                        <div class="doplnky-caption-heading h4">Balení doplňků</div>
+</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+        <!-- velikonoce-->
+           <section class="page-section color-flow-velikonoce" id="velikonoce" style="padding: 100px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-heading text-uppercase" style="color: #000000 !important;">Velikonoce</h2>
+            <h3 class="section-subheading" style="color: #ffffff !important; opacity: 1;">Naše jarní a velikonoční kolekce.</h3>
+        </div>
+        <div class="row">
+            
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal1">
+                        <img class="img-fluid" src="assets/img/velikonoce/v1.jpg" alt="Velikonoce 1" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Zajíček Spinkáček</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal2">
+                        <img class="img-fluid" src="assets/img/velikonoce/v2.jpg" alt="Velikonoce 2" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Bílý ušáček s beruškou</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal3">
+                        <img class="img-fluid" src="assets/img/velikonoce/v3.jpg" alt="Velikonoce 3" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Velikonoční pomocník</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal4">
+                        <img class="img-fluid" src="assets/img/velikonoce/v4.jpg" alt="Velikonoce 4" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Žluté káčátko</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal5">
+                        <img class="img-fluid" src="assets/img/velikonoce/v5.jpg" alt="Velikonoce 5" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Zajíček s kytičkou</div>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="velikonoce-item">
+                    <a class="velikonoce-link" data-bs-toggle="modal" href="#velikonoceModal6">
+                        <img class="img-fluid" src="assets/img/velikonoce/v6.jpg" alt="Velikonoce 6" />
+                    </a>
+                    <div class="velikonoce-caption text-center p-3 bg-white">
+                        <div class="velikonoce-caption-heading h4">Velký vajíčkový král</div>
+</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+        <!-- About-->
+        <section class="page-section color-flow-about" id="about" style="padding: 100px 0;">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase" style="color: #000000 !important;">o mé práci</h2>
+                    <h3 class="section-subheading" style="color: #ffffff !important; opacity: 1;">Jmenuji se Štěpánka Durychová&nbsp;</h3>
+                </div>
+                <ul class="timeline">
+                    <li>
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/1.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+<h4 class="subheading">Ručně plstěné postavy</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Věnuji se tvorbě originálních postav a dekorací technikou suchého plstění (jehlování). Každý kousek je jedinečný originál, do kterého vkládám hodiny trpělivé práce.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="timeline-inverted">
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/2A.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+<h4 class="subheading">100% ruční výroba</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Každá postava vzniká od základu ručně, bez použití forem nebo strojů.</p>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/3A.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+<h4 class="subheading">Přírodní materiály</h4>
+</div>
+                            <div class="timeline-body"><p class="text-muted">Pracuji s kvalitní vlnou,&nbsp;&nbsp;která je příjemné na dotek a přináší kousek přírody do interiéru.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="timeline-inverted">
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/4A.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+<h4 class="subheading">Důraz na detail</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Zaměřuji se na výraz, charakter a jemné detaily, díky kterým postavy doslova ožívají.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Clients-->
+        <div class="py-5" style="background-color: #91d48f !important;">
+    <div class="container">
+        <div class="text-center" style="margin-top: 80px; margin-bottom: 50px;">
+            <a class="btn btn-primary btn-xl text-uppercase" href="https://dekorov.cz/2026/03/12/rozhovor-mali-muzicci-vas-prekvapi-svou-roztomilosti-pohadkove-bytosti-pod-nazvem-jeskyn naci/" target="_blank">
+                Přečtěte si rozhovor o mé tvorbě
+            </a>
+        </div>
+        
+        <div class="text-center mb-3">
+    <a class="btn btn-primary btn-xl text-uppercase" href="tel:+420776700423" style="background-color: #396931 !important; border-color: #3e6534 !important;">
+        <i class="fas fa-phone me-2"></i> +420 776 700 423
+    </a>
+</div>
+    </div>
+</div>
+        <!-- Contact-->
+        <section class="page-section" id="contact">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase" style="color: #90CB85;">KONTAKTUJTE MĚ</h2>
+</div>
+                <!-- * * * * * * * * * * * * * * *-->
+                <!-- * * SB Forms Contact Form * *-->
+                <!-- * * * * * * * * * * * * * * *-->
+                <!-- This form is pre-integrated with SB Forms.-->
+                <!-- To make this form functional, sign up at-->
+                <!-- https://startbootstrap.com/solution/contact-forms-->
+                <!-- to get an API token!-->
+                <form id="contactForm" action="https://formspree.io/f/mwvrqlrr" method="POST">
+                    <div class="row align-items-stretch mb-5">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <!-- Name input-->
+                                <input class="form-control" id="name" name="name" type="text" placeholder="Vaše jméno *" data-sb-validations="required" />
+                                <div class="invalid-feedback" data-sb-feedback="name:required">Musíte zadat jméno.</div>
+                            </div>
+                            <div class="form-group">
+                                <!-- Email address input-->
+                                <input class="form-control" id="email" name="email" type="email" placeholder="Váš Email *" data-sb-validations="required,email" />
+                                <div class="invalid-feedback" data-sb-feedback="email:required">Musíte zadat e-mail.&nbsp;</div>
+                                <div class="invalid-feedback" data-sb-feedback="email:email">E-mail není platný.</div>
+                            </div>
+                            <div class="form-group mb-md-0">
+                                <!-- Phone number input-->
+                                <input class="form-control" id="phone" name="phone" type="tel" placeholder="Vaše tel. číslo *" data-sb-validations="required" />
+                                <div class="invalid-feedback" data-sb-feedback="phone:required">Musíte zadat tel. číslo.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group form-group-textarea mb-md-0">
+                                <!-- Message input-->
+                                <textarea class="form-control" id="message" name="message" placeholder="Napište zprávu *" data-sb-validations="required"></textarea>
+                                <div class="invalid-feedback" data-sb-feedback="message:required">Musíte napsat zprávu.&nbsp;</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Submit success message-->
+                    <!---->
+                    <!-- This is what your users will see when the form-->
+                    <!-- has successfully submitted-->
+                    <div class="d-none" id="submitSuccessMessage">
+                        <div class="text-center text-white mb-3">
+                            <div class="fw-bolder">Form submission successful!</div>
+                            To activate this form, sign up at
+                            <br />
+                            <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
+                        </div>
+                    </div>
+                    <!-- Submit error message-->
+                    <!---->
+                    <!-- This is what your users will see when there is-->
+                    <!-- an error submitting the form-->
+                    <div class="d-none" id="submitErrorMessage"><div class="text-center text-danger mb-3">Error sending message!</div></div>
+                    <!-- Submit Button-->
+                    <div class="text-center"><button class="btn btn-primary btn-xl text-uppercase" id="submitButton" type="submit">Poslat zprávu</button></div>
+                </form>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="footer py-4" style="background-color: #91d48f !important;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 text-lg-start" style="color: #000000 !important;">
+    copyright&copy; jeskynacci 2026
+</div>
+                    <div class="col-lg-4 my-3 my-lg-0">
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="https://www.facebook.com/sadrovky?locale=cs_CZ" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="https://www.tiktok.com/@jeskyci.d" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a class="link-dark text-decoration-none me-3" href="https://mv.gov.cz/gdpr/clanek/zasady-zpracovani-osobnich-udaju.aspx">zásady ochrany osobních údajů</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Portfolio Modals-->
+        <!-- Portfolio item 1 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Jeskyňáček Strážce</h2>
+                            <p class="item-intro text-muted">Ručně vyráběná bytost z hlubin mechu a kapradí.</p>
+                            
+                          <img class="img-fluid" src="assets/img/portfolio/1.jpg" alt="..." />
+                            
+                            <p>Tento Jeskyňáček není jen obyčejná figurka. Je to unikátní umělecký kousek vytvořený s láskou k přírodě. Každý detail, od jeho velkých zvídavých očí až po trůn z pravého lesního mechu a šnečích ulit, vypráví příběh o skrytém světě...</p>
+                            
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Portfolio item 2 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Oblačný Mopsík</h2>
+                            <p class="item-intro text-muted">Věrný společník s duší v oblacích.</p>
+                            
+                          <img class="img-fluid" src="assets/img/portfolio/2.jpg" alt="..." />
+                            
+                            <p>Seznamte se s nejroztomilejším strážcem nebes! Tento ručně plstěný mopsík vyniká svými detailními vráskami, velkýma černýma očima a hravě vyplazeným růžovým jazykem. Je vyroben z jemné vlny a umístěn do snové scenerie mezi mraky a zapadající slunce.</p>
+                            
+                            <ul class="list-inline">
+                                <li><strong>Materiál:</strong> 100% ovčí vlna (merino)</li>
+                                <li><strong>Technika:</strong> Suché plstění jehlou</li>
+                                <li><strong>Kategorie:</strong> Zvířecí miniatury</li>
+                            </ul>
+
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-times me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Portfolio item 3 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Půlnoční Dvojčata</h2>
+                            <p class="item-intro text-muted">Elegance v černém a bílém kožíšku.</p>
+                            
+                          <img class="img-fluid" src="assets/img/portfolio/3.jpg" alt="..." />
+                            
+                            <p>Tato dvojice kočičích sourozenců přináší do portfolia špetku hravosti a elegance. Jsou precizně vymodelováni z vlny s důrazem na jejich zvědavý výraz a růžové čenichy. Stojí v magické zahradě a vypadají, jako by vás právě chtěli pozvat ke společné hře nebo tanci pod hvězdami.</p>
+                            
+                            <ul class="list-inline">
+                                <li><strong>Materiál:</strong> Kvalitní ovčí vlna a skleněná očka</li>
+                                <li><strong>Vlastnost:</strong> Stabilní volně stojící figurky</li>
+                                <li><strong>Set:</strong> 2 kusy (nerozlučná dvojice)</li>
+                            </ul>
+
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-times me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Portfolio item 4 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Zimní dáma</h2>
+                            <p class="item-intro text-muted">Křehká krása mrazivé noci.</p>
+                            
+                          <img class="img-fluid" src="assets/img/portfolio/4.jpg" alt="..." />
+                            
+                            <p>Zimní dáma je ztělesněním klidu a pohody zasněžené krajiny. Je oděna do modrých šatů s hvězdami a jejím nerozlučným společníkem je malý, věrný sněhulák. Tato figurka byla vytvořena s důrazem na jemné barevné přechody a hřejivý pocit, i když představuje paní zimy.</p>
+                            
+                            <ul class="list-inline">
+                                <li><strong>Motiv:</strong> Zimní pohádka</li>
+                                <li><strong>Doplňky:</strong> Miniaturní sněhulák a modré srdce</li>
+                                <li><strong>Vhodné jako:</strong> Sezónní dekorace</li>
+                            </ul>
+
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-times me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Portfolio item 5 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Svobodný skřítek</h2>
+                            <p class="item-intro text-muted">Věrný přítel s velkým srdcem (a ponožkou).</p>
+                            
+                            <img class="img-fluid" src="assets/img/portfolio/5.jpg" alt="..." />
+                            
+                            <p>Tato detailně propracovaná figurka skřítka zachycuje moment radosti a svobody. Skřítek má své typické velké uši, moudrý výraz v modrých očích a v rukou svírá svou drahocennou černou ponožku. Je vyroben z jemné vlny technikou plstění a zasazen do prosluněné louky plné květin.</p>
+                            
+                            <ul class="list-inline">
+                                <li><strong>Inspirace:</strong> Magické světy</li>
+                                <li><strong>Materiál:</strong> Plstěná vlna</li>
+                                <li><strong>Zvláštnost:</strong> Ručně šitý oděv a doplňky</li>
+                            </ul>
+
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-times me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Portfolio item 6 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="modal-body">
+                            <h2 class="text-uppercase">Trpaslík Červenáč</h2>
+                            <p class="item-intro text-muted">Strážce domácího krbu a lesních tajemství.</p>
+                            
+                            <img class="img-fluid" src="assets/img/portfolio/6.jpg" alt="..." />
+                            
+                            <p>Tento klasický trpaslík v moderním plstěném provedení je symbolem štěstí a ochrany. Jeho dominantou je vysoká červená čepice a bohatý bílý plnovous, pod kterým vykukuje jen malý kulatý nos. Je ideální jako dekorace, která do interiéru vnese hřejivou atmosféru severských pohádek.</p>
+                            
+                            <ul class="list-inline">
+                                <li><strong>Styl:</strong> Skandinávský (Nisse/Tomte)</li>
+                                <li><strong>Materiál:</strong> Česaná vlna a filc</li>
+                                <li><strong>Rozměry:</strong> Miniatura vhodná na poličku</li>
+                            </ul>
+
+                            <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-times me-1"></i>
+                                Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <!-- * *                               SB Forms JS                               * *-->
+        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <style>
+    /* Styly pro sekci Velikonoce */
+    .velikonoce-item {
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: #fff;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    /* Co se stane, když najedeš na celou kartu */
+    .velikonoce-item:hover {
+        transform: translateY(-5px); /* Karta se lehce nadzvedne */
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .velikonoce-link {
+        display: block;
+        cursor: pointer;
+        overflow: hidden; /* Důležité pro efekt zvětšení obrázku */
+    }
+
+    .velikonoce-link img {
+        transition: transform 0.4s ease;
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Efekt zvětšení obrázku při najetí */
+    .velikonoce-link:hover img {
+        transform: scale(1.08);
+    }
+
+    .velikonoce-caption {
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .velikonoce-caption-heading {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .velikonoce-caption-subheading {
+        font-style: italic;
+        font-family: "Roboto Slab", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    }
+</style>
+    </body>
+</html>

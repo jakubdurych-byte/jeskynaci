@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Portfolio Jeskyňáčků – ručně plstěné pohádkové postavičky, zvířátka z merino vlny a originální dekorace od Štěpánky Durychové." />
+    <title>Portfolio – Pohádkové postavy | Jeskyňáčci</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/custom.css?v=6" rel="stylesheet" />
+    <style>
+        .ambient-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+        .section-decor { position: absolute !important; inset: 0 !important; pointer-events: none !important; overflow: hidden !important; z-index: 0 !important; }
+        .scenery-item, .decor-svg { position: absolute !important; pointer-events: none !important; }
+        #mainNav .navbar-nav .nav-item { margin-right: 0 !important; }
+        #mainNav .navbar-nav .nav-item .nav-link { white-space: nowrap; padding: 0.55rem 0.65rem !important; font-size: 0.8rem !important; }
+    </style>
+</head>
+<body id="page-top" data-theme-mode="dynamic" data-active-theme="forest">
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-bg__gradient"></div>
+        <div class="ambient-bg__glow"></div>
+        <div class="ambient-scenery" id="ambientScenery">
+            <svg class="scenery-item scenery-item--tl" data-parallax="0.12" viewBox="0 0 260 320" fill="none">
+                <path d="M-10 20 Q80 90 140 220" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M35 55 C65 42, 92 58, 72 80 C48 76, 38 62, 35 55 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M65 95 C35 98, 18 122, 42 136 C64 128, 66 106, 65 95 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M92 132 C122 122, 148 140, 125 160 C102 156, 94 140, 92 132 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--mr" data-parallax="-0.16" viewBox="0 0 260 360" fill="none">
+                <path d="M270 310 C200 240, 145 150, 110 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M210 250 C175 255, 155 235, 175 215 C195 220, 208 238, 210 250 Z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M188 210 C215 190, 232 165, 205 155 C188 168, 185 195, 188 210 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg class="scenery-item scenery-item--bl" data-parallax="0.18" viewBox="0 0 260 260" fill="none">
+                <path d="M-10 240 Q70 180 155 245" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                <path d="M55 230 L55 170 C55 158, 72 158, 72 170 L72 230" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+                <path d="M25 174 C25 128, 102 128, 102 174 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+        </div>
+        <div class="ambient-bg__spotlight" id="ambientSpotlight"></div>
+        <canvas class="ambient-bg__canvas" id="ambientCanvas"></canvas>
+        <div class="ambient-bg__felt"></div>
+        <div class="ambient-bg__vignette"></div>
+    </div>
+
+    <!-- Navigace -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/JSD.png" alt="Jeskyňáčci – logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Otevřít menu">
+                Menu
+                <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Domů</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doplnky.html">Propisky a Klíčenky</a></li>
+                    <li class="nav-item"><a class="nav-link" href="velikonoce.html">Velikonoce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vanoce.html">Vánoce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="o-mne.html">O mé práci</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Záhlaví podstránky -->
+    <header class="subpage-hero" data-theme="forest">
+        <div class="container">
+            <div class="subpage-hero__card reveal">
+                <span class="cozy-pin cozy-pin--tl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--tr" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--bl" aria-hidden="true"></span>
+                <span class="cozy-pin cozy-pin--br" aria-hidden="true"></span>
+                <nav class="cozy-breadcrumb" aria-label="Drobečková navigace">
+                    <a href="index.html"><i class="fas fa-house me-1"></i>Domů</a>
+                    <span>/</span>
+                    <span>Portfolio</span>
+                </nav>
+                <h1 class="subpage-hero__title">Pohádkové postavy &amp; Portfolio</h1>
+                <p class="subpage-hero__subtitle">Každý výtvor můžete rozkliknout a přepnout si mezi pohádkovou scénou a reálnou fotkou z dílny.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Portfolio -->
+    <section class="page-section craft-section pt-3" id="portfolio" data-theme="forest">
+        <div class="section-decor" aria-hidden="true">
+            <svg class="decor-svg decor-svg--tl" viewBox="0 0 220 220" fill="none">
+                <path d="M25 185 Q95 165 175 185" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M65 180 L65 120 C65 108, 84 108, 84 120 L84 180" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M32 124 C32 76, 116 76, 116 124 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="56" cy="104" r="5" fill="currentColor"/>
+                <circle cx="78" cy="96" r="4" fill="currentColor"/>
+            </svg>
+            <svg class="decor-svg decor-svg--tr" viewBox="0 0 220 220" fill="none">
+                <path d="M115 110 C115 98, 128 95, 132 106 C138 122, 116 135, 100 126 C80 115, 82 84, 105 74 C136 60, 164 90, 152 124 C138 162, 86 168, 64 134 C44 102, 65 52, 108 46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="115" cy="108" r="42" fill="currentColor" fill-opacity="0.15"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <!-- Filtry kategorií portfolia -->
+            <div class="craft-filters reveal" role="tablist" aria-label="Filtrovat portfolio podle kategorie">
+                <button class="craft-filter-btn is-active" type="button" data-portfolio-filter="all">
+                    <i class="fas fa-layer-group"></i> Vše <span class="craft-filter-count">12</span>
+                </button>
+                <button class="craft-filter-btn" type="button" data-portfolio-filter="skritci">
+                    <i class="fas fa-hat-wizard"></i> Jeskyňáčci a skřítci <span class="craft-filter-count">5</span>
+                </button>
+                <button class="craft-filter-btn" type="button" data-portfolio-filter="pohadky">
+                    <i class="fas fa-wand-magic-sparkles"></i> Pohádkové bytosti a chaloupky <span class="craft-filter-count">4</span>
+                </button>
+                <button class="craft-filter-btn" type="button" data-portfolio-filter="zviratka">
+                    <i class="fas fa-paw"></i> Zvířátka <span class="craft-filter-count">3</span>
+                </button>
+            </div>
+
+            <div class="row g-4" id="portfolioGrid">
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="skritci">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal1" aria-label="Zobrazit detail: Jeskyňáček">
+                            <img src="assets/img/portfolio/1.jpg" alt="Jeskyňáček" loading="lazy" />
+                            <span class="craft-card__badge">Originál</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Jeskyňáček Strážce</h3>
+                            <p class="craft-card__meta">Strážce mechu a kapradí</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="skritci">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal7" aria-label="Zobrazit detail: Rodinka Jeskyňáčků s houbičkami">
+                            <img src="assets/img/dekorov/fb-2.jpg" alt="Rodinka Jeskyňáčků s houbičkami" loading="lazy" />
+                            <span class="craft-card__badge">Z Facebooku</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Rodinka Jeskyňáčků</h3>
+                            <p class="craft-card__meta">Pětice mužíčků v mechu s houbičkami</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="pohadky">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal8" aria-label="Zobrazit detail: Lesní čarodějka s lucernou a sovičkou">
+                            <img src="assets/img/dekorov/fb-3.jpg" alt="Lesní čarodějka s lucernou a sovičkou" loading="lazy" />
+                            <span class="craft-card__badge">Autorská postava</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Lesní čarodějka s lucernou</h3>
+                            <p class="craft-card__meta">Se sovičkou, ježečkem a muchomůrkou</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="pohadky">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal9" aria-label="Zobrazit detail: Pohádková Ježibaba s malým skřítkem">
+                            <img src="assets/img/dekorov/fb-4.jpg" alt="Pohádková Ježibaba s malým skřítkem" loading="lazy" />
+                            <span class="craft-card__badge">Pohádková dvojice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Ježibaba s malým skřítkem</h3>
+                            <p class="craft-card__meta">Ručně modelovaná mimika do posledního detailu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="pohadky">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal10" aria-label="Zobrazit detail: Mechová chaloupka s Ježibabou a Grinchem">
+                            <img src="assets/img/dekorov/fb-7.jpg" alt="Mechová chaloupka s Ježibabou a Grinchem" loading="lazy" />
+                            <span class="craft-card__badge">Velká scéna</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Mechová chaloupka &amp; Grinch</h3>
+                            <p class="craft-card__meta">Chaloupka na kuřích nožkách, Ježibaba a skřítek</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="skritci">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal11" aria-label="Zobrazit detail: Vodníček Brčálníček">
+                            <img src="assets/img/dekorov/fb-9.jpg" alt="Vodníček Brčálníček" loading="lazy" />
+                            <span class="craft-card__badge">Pohádkový</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Vodníček Brčálníček</h3>
+                            <p class="craft-card__meta">Zelený strážce rybníčku na dřevěném kolečku</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="zviratka">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal12" aria-label="Zobrazit detail: Parta puntíkatých štěňátek">
+                            <img src="assets/img/dekorov/fb-8.jpg" alt="Parta puntíkatých štěňátek" loading="lazy" />
+                            <span class="craft-card__badge">Zvířátka</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Parta puntíkatých štěňátek</h3>
+                            <p class="craft-card__meta">Čtveřice ručně modelovaných pejsků s mašličkou</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="zviratka">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal2" aria-label="Zobrazit detail: Oblačný Mopsík">
+                            <img src="assets/img/portfolio/2.jpg" alt="Oblačný Mopsík" loading="lazy" />
+                            <span class="craft-card__badge">Zvířátka</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Oblačný Mopsík</h3>
+                            <p class="craft-card__meta">Společník z jemné merino vlny</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="zviratka">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal3" aria-label="Zobrazit detail: Tančící kočky">
+                            <img src="assets/img/portfolio/3.jpg" alt="Tančící kočky" loading="lazy" />
+                            <span class="craft-card__badge">Dvojice</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Tančící kočky</h3>
+                            <p class="craft-card__meta">Půlnoční dvojčata ze zahrady</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="pohadky">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal4" aria-label="Zobrazit detail: Zimní dáma">
+                            <img src="assets/img/portfolio/4.jpg" alt="Zimní dáma" loading="lazy" />
+                            <span class="craft-card__badge">Zimní pohádka</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Zimní dáma</h3>
+                            <p class="craft-card__meta">S věrným malým sněhuláčkem</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="skritci">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal5" aria-label="Zobrazit detail: Skřítek">
+                            <img src="assets/img/portfolio/5.jpg" alt="Skřítek" loading="lazy" />
+                            <span class="craft-card__badge">Magický svět</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Svobodný skřítek</h3>
+                            <p class="craft-card__meta">Věrný přítel s ponožkou</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 reveal js-portfolio-item" data-pcat="skritci">
+                    <div class="craft-card js-tilt">
+                        <a class="craft-card__media" data-bs-toggle="modal" href="#portfolioModal6" aria-label="Zobrazit detail: Vánoční Stitch">
+                            <img src="assets/img/portfolio/6.jpg" alt="Vánoční Stitch" loading="lazy" />
+                            <span class="craft-card__badge">Sváteční</span>
+                            <span class="craft-card__zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                        </a>
+                        <div class="craft-card__caption">
+                            <h3 class="craft-card__title">Vánoční Stitch</h3>
+                            <p class="craft-card__meta">Roztomilý uličník ve vánoční punčoše</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kam dál -->
+    <div class="cta-band" data-theme="forest">
+        <div class="container">
+            <div class="cta-card reveal">
+                <img class="cta-card__mascot" src="assets/img/mascot.png" alt="Maskot Jeskyňáček" loading="lazy" />
+                <span class="cta-card__motto">Výroba na přání</span>
+                <p class="cta-card__label">Máte vysněnou postavičku nebo zvířátko podle fotky?</p>
+                <div class="cta-card__actions">
+                    <a class="btn btn-primary btn-xl text-uppercase" href="kontakt.html?poptavka=Postavi%C4%8Dka%20na%20p%C5%99%C3%A1n%C3%AD#contact">
+                        <i class="fas fa-heart me-2"></i>Domluvit výrobu na zakázku
+                    </a>
+                    <a class="btn btn-craft-outline btn-xl text-uppercase" href="doplnky.html">
+                        <i class="fas fa-pen-fancy me-2"></i>Další kolekce: Propisky a klíčenky
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patička -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center text-center">
+                <div class="col-lg-4 text-lg-start">&copy; Jeskyňáčci 2026 &bull; Štěpánka Durychová</div>
+                <div class="col-lg-4 my-3 my-lg-0">
+                    <a class="btn btn-social mx-2" href="#!" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.facebook.com/sadrovky?locale=cs_CZ" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-social mx-2" href="https://www.tiktok.com/@jeskyci.d" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a class="footer-link" href="https://mv.gov.cz/gdpr/clanek/zasady-zpracovani-osobnich-udaju.aspx">Zásady ochrany osobních údajů</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Přepínač témat -->
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-switcher__btn" id="themeSwitcherToggle" type="button" aria-expanded="false" aria-label="Změnit barevné téma stránky">
+            <i class="fas fa-palette"></i>
+            <span class="theme-switcher__label" id="currentThemeLabel">Živý les</span>
+        </button>
+        <div class="theme-switcher__menu" id="themeSwitcherMenu" role="menu" aria-label="Výběr barevného tématu">
+            <div class="theme-switcher__header">Barevná atmosféra</div>
+            <button class="theme-option is-active" type="button" data-select-theme="dynamic">
+                <span class="theme-option__swatch theme-option__swatch--dynamic"></span>
+                <span class="theme-option__text"><strong>Živý les</strong><small>Podle aktuální kolekce</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="cinnamon-hearth">
+                <span class="theme-option__swatch theme-option__swatch--cinnamon"></span>
+                <span class="theme-option__text"><strong>Skořice a krb</strong><small>Hřejivý dřevěný ateliér</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="deep-forest">
+                <span class="theme-option__swatch theme-option__swatch--forest"></span>
+                <span class="theme-option__text"><strong>Hluboký hvozd</strong><small>Sytá smaragdová zeleň</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="warm-moss">
+                <span class="theme-option__swatch theme-option__swatch--moss"></span>
+                <span class="theme-option__text"><strong>Mech a dřevo</strong><small>Teplý přírodní olivový tón</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="spring-meadow">
+                <span class="theme-option__swatch theme-option__swatch--meadow"></span>
+                <span class="theme-option__text"><strong>Jarní mýtina</strong><small>Jemná šalvějová s kvítky</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="christmas-magic">
+                <span class="theme-option__swatch theme-option__swatch--christmas"></span>
+                <span class="theme-option__text"><strong>Vánoční světnička</strong><small>Sváteční smrková s vločkami</small></span>
+            </button>
+            <button class="theme-option" type="button" data-select-theme="night-magic">
+                <span class="theme-option__swatch theme-option__swatch--night"></span>
+                <span class="theme-option__text"><strong>Lucerna v lese</strong><small>Tmavý večerní les se světluškami</small></span>
+            </button>
+        </div>
+    </div>
+
+    <a href="#page-top" class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Detaily portfolia -->
+    <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Jeskyňáček Strážce</h2>
+                        <p class="item-intro text-muted">Ručně vyráběná bytost z hlubin mechu a kapradí.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg1" data-src="assets/img/portfolio/1.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg1" data-src="assets/img/portfolio/real-1.jpg">
+                                <i class="fas fa-camera me-1"></i>Reálná fotka v ruce
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg1" src="assets/img/portfolio/1.jpg" alt="Jeskyňáček Strážce" />
+                        <p>Tento Jeskyňáček není jen obyčejná figurka. Je to unikátní umělecký kousek vytvořený s láskou k přírodě. Každý detail, od jeho velkých zvídavých očí až po trůn z pravého lesního mechu a šnečích ulit, vypráví příběh o skrytém světě.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> Ovčí vlna, přírodní mech, dřevo a ulity</li>
+                            <li><strong>Technika:</strong> Suché plstění jehlou a ruční modelování</li>
+                            <li><strong>Kategorie:</strong> Autorské pohádkové bytosti</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Jeskyňáček Strážce" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Oblačný Mopsík</h2>
+                        <p class="item-intro text-muted">Věrný společník s duší v oblacích.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg2" data-src="assets/img/portfolio/2.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg2" data-src="assets/img/portfolio/real-2.jpg">
+                                <i class="fas fa-camera me-1"></i>Reálná fotka v dlani
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg2" src="assets/img/portfolio/2.jpg" alt="Oblačný Mopsík" />
+                        <p>Seznamte se s nejroztomilejším strážcem nebes! Tento ručně plstěný mopsík vyniká svými detailními vráskami, velkýma černýma očima a hravě vyplazeným růžovým jazykem. Je vyroben z jemné vlny a krásně se vejde přímo do dlaně.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> 100% ovčí vlna (merino)</li>
+                            <li><strong>Technika:</strong> Suché plstění jehlou</li>
+                            <li><strong>Kategorie:</strong> Zvířecí miniatury (i podle fotky Vašeho mazlíčka)</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Oblačný Mopsík" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Půlnoční Dvojčata</h2>
+                        <p class="item-intro text-muted">Elegance v černém a bílém kožíšku.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg3" data-src="assets/img/portfolio/3.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg3" data-src="assets/img/portfolio/real-3.jpg">
+                                <i class="fas fa-camera me-1"></i>Reálná fotka z dílny
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg3" src="assets/img/portfolio/3.jpg" alt="Půlnoční Dvojčata – Tančící kočky" />
+                        <p>Tato dvojice kočičích sourozenců přináší do portfolia špetku hravosti a elegance. Jsou precizně vymodelováni z vlny s důrazem na jejich zvědavý výraz a růžové čenichy. Stojí v magické zahradě a vypadají, jako by vás právě chtěli pozvat ke společné hře nebo tanci pod hvězdami.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> Kvalitní ovčí vlna a skleněná očka</li>
+                            <li><strong>Vlastnost:</strong> Stabilní volně stojící figurky</li>
+                            <li><strong>Set:</strong> 2 kusy (nerozlučná dvojice)</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Tančící kočky (Půlnoční Dvojčata)" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Zimní dáma</h2>
+                        <p class="item-intro text-muted">Křehká krása mrazivé noci.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg4" data-src="assets/img/portfolio/4.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg4" data-src="assets/img/portfolio/real-4.png">
+                                <i class="fas fa-camera me-1"></i>Detail postavičky
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg4" src="assets/img/portfolio/4.jpg" alt="Zimní dáma" />
+                        <p>Zimní dáma je ztělesněním klidu a pohody zasněžené krajiny. Je oděna do modrých šatů s hvězdami a jejím nerozlučným společníkem je malý, věrný sněhulák. Tato figurka byla vytvořena s důrazem na jemné barevné přechody a hřejivý pocit, i když představuje paní zimy.</p>
+                        <ul class="list-inline">
+                            <li><strong>Motiv:</strong> Zimní pohádka</li>
+                            <li><strong>Doplňky:</strong> Miniaturní sněhulák, dřevěný podstavec a modré srdce</li>
+                            <li><strong>Vhodné jako:</strong> Sezónní dekorace</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Zimní dáma" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Svobodný skřítek</h2>
+                        <p class="item-intro text-muted">Věrný přítel s velkým srdcem (a ponožkou).</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg5" data-src="assets/img/portfolio/5.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg5" data-src="assets/img/portfolio/real-5.jpg">
+                                <i class="fas fa-camera me-1"></i>Reálná fotka z domova
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg5" src="assets/img/portfolio/5.jpg" alt="Svobodný skřítek" />
+                        <p>Tato detailně propracovaná figurka skřítka zachycuje moment radosti a svobody. Skřítek má své typické velké uši, moudrý výraz v modrých očích a v rukou svírá svou drahocennou černou ponožku. Je vyroben z jemné vlny technikou plstění.</p>
+                        <ul class="list-inline">
+                            <li><strong>Inspirace:</strong> Magické světy</li>
+                            <li><strong>Materiál:</strong> Plstěná ovčí vlna</li>
+                            <li><strong>Zvláštnost:</strong> Ručně šitý oděv a háčkovaná ponožka</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Svobodný skřítek" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Vánoční Stitch</h2>
+                        <p class="item-intro text-muted">Roztomilý modrý uličník ve svátečním kabátku.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg6" data-src="assets/img/portfolio/6.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková scéna
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg6" data-src="assets/img/portfolio/real-6.png">
+                                <i class="fas fa-camera me-1"></i>Detail výrobku
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg6" src="assets/img/portfolio/6.jpg" alt="Vánoční Stitch" />
+                        <p>Oblíbený modrý hrdina v jedinečném ručně plstěném provedení! Stitch s vánoční čepicí vykukuje z hebké bílé punčochy s červenou mašlí, doplněný o originální zdobené propisky. Každý záhyb oušek i jiskra v očích jsou pečlivě vytvarovány jehlou z jemné ovčí vlny.</p>
+                        <ul class="list-inline">
+                            <li><strong>Motiv:</strong> Vánoční dárkový set</li>
+                            <li><strong>Materiál:</strong> Jemná česaná vlna a hebké textilie</li>
+                            <li><strong>Zvláštnost:</strong> Kombinace plstěné postavičky a ladících doplňků</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Vánoční Stitch" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal7" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Rodinka Jeskyňáčků s houbičkami</h2>
+                        <p class="item-intro text-muted">Roztomilí lesní mužíčci v jutových šatech na mechovém podstavci.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg7" data-src="assets/img/dekorov/fb-2.jpg">
+                                <i class="fas fa-tree me-1"></i>Celá rodinka v mechu
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg7" data-src="assets/img/dekorov/fb-10.jpg">
+                                <i class="fas fa-camera me-1"></i>Detail se šnečími ulitami
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg7" src="assets/img/dekorov/fb-2.jpg" alt="Rodinka Jeskyňáčků s houbičkami" />
+                        <p>Každý Jeskyňáček má svou vlastní povahu, ručně modelovaný obličej bez použití jakýchkoliv forem či odlitků a bohaté vlásky z umělé kožešiny. Jsou usazeni na dřevěných kolečkách s pravým lesním mechem, šiškami, šnečími ulitami, hříbky, muchomůrkami a drobnými beruškami.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> Polymerová hmota, vrstvená vata se škrobem, juta, dřevo, mech a ulity</li>
+                            <li><strong>Čas výroby:</strong> 5 až 10 hodin trpělivé ruční práce na každého mužíčka</li>
+                            <li><strong>Původ:</strong> Každý kus je neopakovatelný autorský originál</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Rodinka Jeskyňáčků s houbičkami" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal8" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Lesní čarodějka s lucernou</h2>
+                        <p class="item-intro text-muted">Moudrá babička z hlubokého hvozdu se sovičkou a ježečkem.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg8" data-src="assets/img/dekorov/fb-3.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Hotová postava
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg8" data-src="assets/img/dekorov/fb-11.jpg">
+                                <i class="fas fa-hammer me-1"></i>Zrození kostry v dílně
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg8" src="assets/img/dekorov/fb-3.jpg" alt="Lesní čarodějka s lucernou a sovičkou" />
+                        <p>Velká autorská postava lesní čarodějky vznikla kombinací pevné drátěné konstrukce, vrstvené vaty se směsí škrobu a lepidla a ručně modelované hlavičky z vypékané polymerové hmoty. Na ruce jí sedí malá sovička, v druhé třímá dřevěnou hůl a u nohou v mechu jí dělá společnost ježeček s lucernou a červenými muchomůrkami.</p>
+                        <ul class="list-inline">
+                            <li><strong>Technika:</strong> Kombinovaná technika (drátěná kostra, vrstvená vata, polymer, akryl)</li>
+                            <li><strong>Doplňky:</strong> Sovička, ježeček, lucerna, hůl a dřevěný podstavec s mechem</li>
+                            <li><strong>Kategorie:</strong> Velké pohádkové postavy</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Lesní čarodějka s lucernou a sovičkou" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal9" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Pohádková Ježibaba s malým skřítkem</h2>
+                        <p class="item-intro text-muted">Výrazná mimika, prstýnky na rukou a usměvavý pomocník u nohou.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg9" data-src="assets/img/dekorov/fb-4.jpg">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i>Pohádková dvojice
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg9" data-src="assets/img/dekorov/fb-6.jpg">
+                                <i class="fas fa-camera me-1"></i>Pohled na pracovní stůl
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg9" src="assets/img/dekorov/fb-4.jpg" alt="Pohádková Ježibaba s malým skřítkem" />
+                        <p>Tato pohádková Ježibaba okamžitě upoutá svým šibalským úsměvem, detailně vymodelovanými vráskami, prstýnky na prstech a pavoučkem na šátku. U jejích nohou stojí malý ušatý Jeskyňáček, který podtrhuje hravou atmosféru celého sousoší.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> Vypékaná polymerová hmota, vrstvená vata, akrylové barvy a textilie</li>
+                            <li><strong>Zvláštnost:</strong> 100% ruční modelování obličeje i rukou bez jakýchkoliv šablon</li>
+                            <li><strong>Set:</strong> Velká postava Ježibaby + malý skřítek</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Pohádková Ježibaba s malým skřítkem" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Mechová chaloupka, Ježibaba &amp; Grinch</h2>
+                        <p class="item-intro text-muted">Propojení modelování, háčkování a přírodního mechu v jedné scéně.</p>
+                        <img class="img-fluid" id="modalImg10" src="assets/img/dekorov/fb-7.jpg" alt="Mechová chaloupka s Ježibabou a Grinchem" />
+                        <p>Velkolepá pohádková sestava, která ukazuje šíři rukodělných technik z mé dílny. Z vysoké chaloupky na kuřích nožkách, porostlé mechem a pavučinami, vykukuje Ježibaba, zatímco vedle ní stojí ručně háčkovaný zelený Grinch v červeno-bílé šále a roztomilý vousatý skřítek s lucerničkou.</p>
+                        <ul class="list-inline">
+                            <li><strong>Techniky:</strong> Ruční modelování, vrstvená vata, háčkování a aranžování mechu</li>
+                            <li><strong>Součásti:</strong> Chaloupka na kuřích nožkách, Ježibaba, háčkovaný Grinch a skřítek</li>
+                            <li><strong>Možnost:</strong> Jednotlivé postavy i chaloupku lze vyrobit také samostatně</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Mechová chaloupka / Háčkovaný Grinch" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Vodníček Brčálníček</h2>
+                        <p class="item-intro text-muted">Roztomilý zelený mužíček na dřevěném kolečku s mechem.</p>
+                        <div class="modal-view-switch" role="group" aria-label="Přepnout zobrazení fotky">
+                            <button type="button" class="view-switch-btn is-active" data-target-img="modalImg11" data-src="assets/img/dekorov/fb-9.jpg">
+                                <i class="fas fa-water me-1"></i>Hotový Vodníček
+                            </button>
+                            <button type="button" class="view-switch-btn" data-target-img="modalImg11" data-src="assets/img/dekorov/fb-1.jpg">
+                                <i class="fas fa-paintbrush me-1"></i>Malba hlavičky v dlani
+                            </button>
+                        </div>
+                        <img class="img-fluid" id="modalImg11" src="assets/img/dekorov/fb-9.jpg" alt="Vodníček Brčálníček" />
+                        <p>Malý zelený vodníček s rozcuchanými vlásky, špičatýma ušima a velkýma hnědýma očima vykouzlí úsměv každému, kdo se na něj podívá. Stojí na přírodním dřevěném kolečku obklopený mechem a je ručně malovaný akrylovými barvami.</p>
+                        <ul class="list-inline">
+                            <li><strong>Materiál:</strong> Vypékaná polymerová hmota, vrstvená vata, umělá kožešina, dřevo a mech</li>
+                            <li><strong>Malba:</strong> Ruční malba akrylovými barvami</li>
+                            <li><strong>Kategorie:</strong> Pohádkoví skřítci a vodníčci</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Vodníček Brčálníček" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portfolio-modal modal fade" id="portfolioModal12" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button class="modal-close-x" data-bs-dismiss="modal" type="button" aria-label="Zavřít"><i class="fas fa-xmark"></i></button>
+                <div class="container">
+                    <div class="modal-body">
+                        <h2 class="text-uppercase">Parta puntíkatých štěňátek</h2>
+                        <p class="item-intro text-muted">Čtveřice ručně modelovaných pejsků s červenou mašličkou.</p>
+                        <img class="img-fluid" id="modalImg12" src="assets/img/dekorov/fb-8.jpg" alt="Parta puntíkatých štěňátek" />
+                        <p>Tito čtyři psí kamarádi – francouzští buldočci a malý dalmatin – vznikli kompletně ručním modelováním a malováním. Každý pejsek má svůj vlastní pohled, flíčky a slavnostní červenou stužku kolem krku. Ráda Vám na přání vymodeluji nebo uplstím i Vašeho domácího mazlíčka podle fotografie.</p>
+                        <ul class="list-inline">
+                            <li><strong>Technika:</strong> Ruční modelování a malba akrylovými barvami</li>
+                            <li><strong>Na přání:</strong> Možnost vytvoření figurky podle fotky Vašeho pejska či kočičky</li>
+                            <li><strong>Kategorie:</strong> Zvířátka z ateliéru</li>
+                        </ul>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-xl text-uppercase js-inquire-btn" data-item="Parta puntíkatých štěňátek (pejsek na přání)" type="button">
+                                <i class="fas fa-heart me-2"></i>Mám zájem o podobný kousek
+                            </button>
+                            <button class="btn btn-craft-outline btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                <i class="fas fa-xmark me-1"></i> Zavřít
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js?v=6"></script>
+</body>
+</html>
