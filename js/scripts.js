@@ -301,271 +301,25 @@ window.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', handleScrollEffects, { passive: true });
 
     // -----------------------------------------------------------------------
-    // 5. Ultra-plynulé pozadí (Gaussovské prolínání barev) + Přepínač témat
+    // 5. Automatické sezónní téma podle ročního období (řízené z js/season.js)
     // -----------------------------------------------------------------------
-    // Harmonické přírodní odstíny s velmi jemnými rozdíly, aby přechod byl sametový
-    const SECTION_PALETTES = {
-        cave: {
-            top: [88, 136, 82],
-            bottom: [76, 122, 70],
-            glow: [155, 205, 138],
-            particleMode: 'firefly'
-        },
-        workshop: {
-            top: [86, 134, 80],
-            bottom: [74, 118, 68],
-            glow: [165, 210, 140],
-            particleMode: 'wool'
-        },
-        forest: {
-            top: [70, 114, 68],
-            bottom: [58, 98, 56],
-            glow: [140, 198, 130],
-            particleMode: 'leaf'
-        },
-        meadow: {
-            top: [84, 130, 76],
-            bottom: [72, 114, 64],
-            glow: [178, 210, 136],
-            particleMode: 'flower'
-        },
-        easter: {
-            top: [92, 138, 80],
-            bottom: [78, 122, 68],
-            glow: [192, 218, 142],
-            particleMode: 'petal'
-        },
-        christmas: {
-            top: [66, 110, 68],
-            bottom: [52, 92, 54],
-            glow: [205, 222, 155],
-            particleMode: 'snow'
-        },
-        atelier: {
-            top: [82, 122, 72],
-            bottom: [68, 106, 60],
-            glow: [172, 198, 136],
-            particleMode: 'wool'
-        },
-        night: {
-            top: [62, 98, 56],
-            bottom: [48, 80, 44],
-            glow: [130, 185, 118],
-            particleMode: 'firefly'
+    const VALID_SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+
+    function resolveActiveSeason() {
+        const preset = window.JESKYNACCI_SEASON || document.documentElement.getAttribute('data-season');
+        if (preset && VALID_SEASONS.includes(preset)) {
+            return preset;
         }
-    };
-
-    const FIXED_THEMES = {
-        'cinnamon-hearth': {
-            label: 'Skořice a krb',
-            top: [96, 68, 49],
-            bottom: [72, 50, 36],
-            glow: [240, 188, 118],
-            particleMode: 'hearth'
-        },
-        'deep-forest': {
-            label: 'Hluboký hvozd',
-            top: [50, 86, 48],
-            bottom: [38, 68, 36],
-            glow: [118, 180, 112],
-            particleMode: 'leaf'
-        },
-        'warm-moss': {
-            label: 'Mech a dřevo',
-            top: [86, 114, 64],
-            bottom: [72, 96, 52],
-            glow: [178, 195, 126],
-            particleMode: 'wool'
-        },
-        'spring-meadow': {
-            label: 'Jarní mýtina',
-            top: [92, 138, 82],
-            bottom: [78, 120, 70],
-            glow: [188, 218, 145],
-            particleMode: 'flower'
-        },
-        'christmas-magic': {
-            label: 'Vánoční světnička',
-            top: [40, 76, 48],
-            bottom: [28, 56, 35],
-            glow: [215, 225, 160],
-            particleMode: 'snow'
-        },
-        'night-magic': {
-            label: 'Lucerna v lese',
-            top: [23, 42, 22],
-            bottom: [15, 28, 14],
-            glow: [215, 175, 105],
-            particleMode: 'firefly'
-        }
-    };
-
-    const themedSections = Array.from(document.querySelectorAll('[data-theme]'));
-    let themeMode = 'dynamic';
-    let activeParticleMode = 'firefly';
-
-    const currentColors = {
-        top: [88, 136, 82],
-        bottom: [76, 122, 70],
-        glow: [155, 205, 138]
-    };
-    const targetColors = {
-        top: [88, 136, 82],
-        bottom: [76, 122, 70],
-        glow: [155, 205, 138]
-    };
-
-    // Gaussovské vážené průměrování přes všechny sekce najednou -> 100% plynulé bez zlomů
-    function updateTargetPaletteFromScroll() {
-        if (themeMode !== 'dynamic') {
-            const fixed = FIXED_THEMES[themeMode];
-            if (fixed) {
-                targetColors.top = [...fixed.top];
-                targetColors.bottom = [...fixed.bottom];
-                targetColors.glow = [...fixed.glow];
-                activeParticleMode = fixed.particleMode;
-            }
-            return;
-        }
-
-        const scrollCenter = window.scrollY + window.innerHeight * 0.45;
-        const sigma = Math.max(550, window.innerHeight * 0.9);
-
-        let weightSum = 0;
-        const blendedTop = [0, 0, 0];
-        const blendedBot = [0, 0, 0];
-        const blendedGlow = [0, 0, 0];
-        let bestWeight = -1;
-        let dominantMode = activeParticleMode;
-
-        themedSections.forEach(sec => {
-            const rect = sec.getBoundingClientRect();
-            const centerDoc = rect.top + window.scrollY + rect.height * 0.5;
-            const key = sec.dataset.theme || 'workshop';
-            const pal = SECTION_PALETTES[key] || SECTION_PALETTES.workshop;
-
-            const dist = scrollCenter - centerDoc;
-            const w = Math.exp(-(dist * dist) / (2 * sigma * sigma));
-
-            weightSum += w;
-            for (let c = 0; c < 3; c++) {
-                blendedTop[c] += pal.top[c] * w;
-                blendedBot[c] += pal.bottom[c] * w;
-                blendedGlow[c] += pal.glow[c] * w;
-            }
-
-            if (w > bestWeight) {
-                bestWeight = w;
-                dominantMode = pal.particleMode;
-            }
-        });
-
-        if (weightSum > 0.0001) {
-            for (let c = 0; c < 3; c++) {
-                targetColors.top[c] = blendedTop[c] / weightSum;
-                targetColors.bottom[c] = blendedBot[c] / weightSum;
-                targetColors.glow[c] = blendedGlow[c] / weightSum;
-            }
-            activeParticleMode = dominantMode;
-        }
+        const month = new Date().getMonth() + 1;
+        if (month >= 3 && month <= 5) return 'spring';
+        if (month >= 6 && month <= 8) return 'summer';
+        if (month >= 9 && month <= 11) return 'autumn';
+        return 'winter';
     }
 
-    function applyColorsToDOM() {
-        const root = document.documentElement;
-        const mid = [
-            (currentColors.top[0] + currentColors.bottom[0]) * 0.5,
-            (currentColors.top[1] + currentColors.bottom[1]) * 0.5,
-            (currentColors.top[2] + currentColors.bottom[2]) * 0.5
-        ];
-        root.style.setProperty('--bg-top-rgb', currentColors.top.map(v => Math.round(v)).join(', '));
-        root.style.setProperty('--bg-mid-rgb', mid.map(v => Math.round(v)).join(', '));
-        root.style.setProperty('--bg-bottom-rgb', currentColors.bottom.map(v => Math.round(v)).join(', '));
-        root.style.setProperty('--bg-glow-rgb', currentColors.glow.map(v => Math.round(v)).join(', '));
-    }
-
-    // Ovládání UI přepínače témat
-    const switcherEl = document.getElementById('themeSwitcher');
-    const switcherToggle = document.getElementById('themeSwitcherToggle');
-    const currentThemeLabel = document.getElementById('currentThemeLabel');
-    const themeOptions = Array.from(document.querySelectorAll('[data-select-theme]'));
-
-    function setThemeMode(newMode, save = true) {
-        themeMode = (newMode === 'dynamic' || FIXED_THEMES[newMode]) ? newMode : 'dynamic';
-        document.body.setAttribute('data-theme-mode', themeMode);
-
-        themeOptions.forEach(btn => {
-            const isMatch = btn.dataset.selectTheme === themeMode;
-            btn.classList.toggle('is-active', isMatch);
-        });
-
-        if (currentThemeLabel) {
-            currentThemeLabel.textContent = themeMode === 'dynamic'
-                ? 'Živý les'
-                : FIXED_THEMES[themeMode].label;
-        }
-
-        if (save) {
-            try {
-                localStorage.setItem('jeskynacci_theme_mode', themeMode);
-            } catch (e) {
-                // ignorovat chybu úložiště
-            }
-        }
-
-        updateTargetPaletteFromScroll();
-        if (window.__refreshJeskynacciParticles) {
-            window.__refreshJeskynacciParticles();
-        }
-    }
-
-    if (switcherEl && switcherToggle) {
-        switcherToggle.addEventListener('click', e => {
-            e.stopPropagation();
-            const isOpen = switcherEl.classList.toggle('is-open');
-            switcherToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        themeOptions.forEach(btn => {
-            btn.addEventListener('click', () => {
-                setThemeMode(btn.dataset.selectTheme, true);
-                switcherEl.classList.remove('is-open');
-                switcherToggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('click', e => {
-            if (!switcherEl.contains(e.target)) {
-                switcherEl.classList.remove('is-open');
-                switcherToggle.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                switcherEl.classList.remove('is-open');
-                switcherToggle.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
-    try {
-        const savedTheme = localStorage.getItem('jeskynacci_theme_mode');
-        if (savedTheme) {
-            setThemeMode(savedTheme, false);
-        } else {
-            setThemeMode('dynamic', false);
-        }
-    } catch (e) {
-        setThemeMode('dynamic', false);
-    }
-
-    currentColors.top = [...targetColors.top];
-    currentColors.bottom = [...targetColors.bottom];
-    currentColors.glow = [...targetColors.glow];
-    applyColorsToDOM();
-
-    window.addEventListener('scroll', updateTargetPaletteFromScroll, { passive: true });
-    window.addEventListener('resize', updateTargetPaletteFromScroll, { passive: true });
+    const activeSeason = resolveActiveSeason();
+    document.documentElement.setAttribute('data-season', activeSeason);
+    const activeParticleMode = activeSeason;
 
     // -----------------------------------------------------------------------
     // 6. Jemné 3D naklonění karet za kurzorem myši (.js-tilt)
@@ -630,10 +384,11 @@ window.addEventListener('DOMContentLoaded', () => {
     const PARTICLE_PALETTES = {
         firefly: ['rgba(225, 250, 160, 0.72)', 'rgba(248, 232, 145, 0.68)', 'rgba(180, 240, 175, 0.62)'],
         leaf: ['rgba(195, 238, 165, 0.55)', 'rgba(160, 215, 135, 0.52)', 'rgba(230, 245, 180, 0.5)'],
+        autumnLeaf: ['rgba(244, 174, 82, 0.76)', 'rgba(226, 118, 62, 0.74)', 'rgba(248, 208, 108, 0.72)', 'rgba(196, 86, 52, 0.7)'],
         wool: ['rgba(251, 245, 232, 0.58)', 'rgba(240, 228, 185, 0.54)', 'rgba(215, 238, 200, 0.52)'],
         flower: ['rgba(251, 246, 232, 0.68)', 'rgba(250, 235, 155, 0.66)', 'rgba(248, 208, 195, 0.62)'],
         petal: ['rgba(250, 238, 150, 0.68)', 'rgba(250, 205, 215, 0.64)', 'rgba(251, 248, 235, 0.68)', 'rgba(205, 242, 175, 0.64)'],
-        snowflake: ['rgba(255, 253, 245, 0.78)', 'rgba(235, 248, 255, 0.72)', 'rgba(251, 245, 232, 0.75)'],
+        snowflake: ['rgba(255, 253, 245, 0.8)', 'rgba(230, 246, 255, 0.75)', 'rgba(251, 245, 232, 0.76)'],
         star: ['rgba(255, 236, 145, 0.82)', 'rgba(255, 215, 120, 0.76)', 'rgba(255, 248, 200, 0.8)']
     };
 
@@ -644,23 +399,20 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function pickShapeForMode(mode) {
         const r = Math.random();
-        if (mode === 'hearth') return r < 0.45 ? 'wool' : (r < 0.78 ? 'star' : 'firefly');
-        if (mode === 'snow') return r < 0.62 ? 'snowflake' : (r < 0.88 ? 'star' : 'firefly');
-        if (mode === 'leaf') return r < 0.6 ? 'leaf' : 'firefly';
-        if (mode === 'flower') return r < 0.55 ? 'flower' : (r < 0.8 ? 'leaf' : 'firefly');
-        if (mode === 'petal') return r < 0.55 ? 'petal' : (r < 0.85 ? 'flower' : 'leaf');
-        if (mode === 'wool') return r < 0.55 ? 'wool' : (r < 0.82 ? 'leaf' : 'firefly');
+        if (mode === 'spring') return r < 0.42 ? 'flower' : (r < 0.77 ? 'petal' : 'leaf');
+        if (mode === 'summer') return r < 0.48 ? 'firefly' : (r < 0.82 ? 'leaf' : 'flower');
+        if (mode === 'autumn') return r < 0.68 ? 'autumnLeaf' : (r < 0.88 ? 'firefly' : 'wool');
+        if (mode === 'winter') return r < 0.66 ? 'snowflake' : (r < 0.9 ? 'star' : 'firefly');
         return r < 0.65 ? 'firefly' : 'leaf';
     }
 
-    window.__refreshJeskynacciParticles = function () {
-        particles.forEach(p => {
-            if (p.life === null) {
-                p.shape = pickShapeForMode(activeParticleMode);
-                p.color = pickParticleColor(p.shape);
-            }
-        });
-    };
+    function getVerticalVelocity(shape) {
+        // Sníh a podzimní listí se jemně snáší dolů, jarní a letní prvky lehce stoupají
+        if (shape === 'snowflake' || shape === 'autumnLeaf') {
+            return 0.55 + Math.random() * 0.75;
+        }
+        return -0.18 - Math.random() * 0.35;
+    }
 
     function pickParticleColor(mode) {
         const list = PARTICLE_PALETTES[mode] || PARTICLE_PALETTES.firefly;
@@ -676,7 +428,7 @@ window.addEventListener('DOMContentLoaded', () => {
             x: isBurst ? bx : Math.random() * width,
             y: isBurst ? by : Math.random() * height,
             vx: Math.cos(angle) * baseSpeed,
-            vy: isBurst ? Math.sin(angle) * baseSpeed - 0.35 : -0.1 - Math.random() * 0.3,
+            vy: isBurst ? Math.sin(angle) * baseSpeed - 0.35 : getVerticalVelocity(shape),
             size: isBurst ? (3.5 + Math.random() * 4.5) : (4 + Math.random() * 6.5),
             phase: Math.random() * Math.PI * 2,
             spin: (Math.random() - 0.5) * 0.018,
@@ -693,7 +445,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('click', e => {
         if (prefersReducedMotion || particles.length > PARTICLE_COUNT + 16) return;
-        if (e.target.closest('.theme-switcher, .btn, .nav-link, .modal')) return;
+        if (e.target.closest('.btn, .nav-link, .modal')) return;
         for (let i = 0; i < 5; i++) {
             particles.push(createParticle(true, e.clientX, e.clientY));
         }
@@ -709,8 +461,8 @@ window.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = p.color;
         ctx.strokeStyle = p.color;
 
-        if (p.shape === 'leaf') {
-            // Ilustrovaný lesní lístek se středovou žilkou
+        if (p.shape === 'leaf' || p.shape === 'autumnLeaf') {
+            // Ilustrovaný lesní / podzimní lístek se středovou žilkou
             const s = p.size * 1.3;
             ctx.beginPath();
             ctx.moveTo(-s, 0);
@@ -801,25 +553,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function animate() {
-        // 1. Velmi jemný, sametový posun barev pozadí (damping 0.035)
-        let colorChanged = false;
-        for (let c = 0; c < 3; c++) {
-            const dTop = targetColors.top[c] - currentColors.top[c];
-            const dBot = targetColors.bottom[c] - currentColors.bottom[c];
-            const dGlow = targetColors.glow[c] - currentColors.glow[c];
-
-            if (Math.abs(dTop) > 0.04 || Math.abs(dBot) > 0.04 || Math.abs(dGlow) > 0.04) {
-                currentColors.top[c] += dTop * 0.035;
-                currentColors.bottom[c] += dBot * 0.035;
-                currentColors.glow[c] += dGlow * 0.035;
-                colorChanged = true;
-            }
-        }
-        if (colorChanged) {
-            applyColorsToDOM();
-        }
-
-        // 2. Vykreslení ilustrovaných mini-assetů na pozadí
+        // Vykreslení sezónních ilustrovaných mini-assetů na pozadí
         ctx.clearRect(0, 0, width, height);
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -854,9 +588,13 @@ window.addEventListener('DOMContentLoaded', () => {
                     p.x = Math.random() * width;
                     p.shape = pickShapeForMode(activeParticleMode);
                     p.color = pickParticleColor(p.shape);
+                    p.vy = getVerticalVelocity(p.shape);
                 } else if (p.y > height + 24) {
                     p.y = -20;
                     p.x = Math.random() * width;
+                    p.shape = pickShapeForMode(activeParticleMode);
+                    p.color = pickParticleColor(p.shape);
+                    p.vy = getVerticalVelocity(p.shape);
                 }
                 if (p.x < -24) p.x = width + 20;
                 if (p.x > width + 24) p.x = -20;

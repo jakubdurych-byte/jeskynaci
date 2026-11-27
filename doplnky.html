@@ -6,13 +6,13 @@
     <meta name="description" content="Propisky, klíčenky a malí plstění skřítci pro radost od Štěpánky Durychové. Dárkové sady s vyměnitelnou náplní." />
     <title>Propisky a Klíčenky | Jeskyňáčci</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/season.js?v=7"></script>
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
     <link href="css/styles.css" rel="stylesheet" />
-    <link href="css/custom.css?v=6" rel="stylesheet" />
+    <link href="css/custom.css?v=7" rel="stylesheet" />
     <style>
         .ambient-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; }
         .section-decor { position: absolute !important; inset: 0 !important; pointer-events: none !important; overflow: hidden !important; z-index: 0 !important; }
@@ -21,7 +21,7 @@
         #mainNav .navbar-nav .nav-item .nav-link { white-space: nowrap; padding: 0.55rem 0.65rem !important; font-size: 0.8rem !important; }
     </style>
 </head>
-<body id="page-top" data-theme-mode="dynamic" data-active-theme="meadow">
+<body id="page-top">
     <div class="ambient-bg" aria-hidden="true">
         <div class="ambient-bg__gradient"></div>
         <div class="ambient-bg__glow"></div>
@@ -229,7 +229,7 @@
     <div class="cta-band" data-theme="meadow">
         <div class="container">
             <div class="cta-card reveal">
-                <img class="cta-card__mascot" src="assets/img/mascot.png" alt="Maskot Jeskyňáček" loading="lazy" />
+                <img class="cta-card__mascot" src="assets/img/mascot.png?v=7" alt="Maskot Jeskyňáček" loading="lazy" />
                 <span class="cta-card__motto">„Úsměv na tváři Jeskyňáček vytváří“</span>
                 <p class="cta-card__label">Líbí se Vám některá sada propisek nebo skřítek?</p>
                 <div class="cta-card__actions">
@@ -260,45 +260,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Přepínač témat -->
-    <div class="theme-switcher" id="themeSwitcher">
-        <button class="theme-switcher__btn" id="themeSwitcherToggle" type="button" aria-expanded="false" aria-label="Změnit barevné téma stránky">
-            <i class="fas fa-palette"></i>
-            <span class="theme-switcher__label" id="currentThemeLabel">Živý les</span>
-        </button>
-        <div class="theme-switcher__menu" id="themeSwitcherMenu" role="menu" aria-label="Výběr barevného tématu">
-            <div class="theme-switcher__header">Barevná atmosféra</div>
-            <button class="theme-option is-active" type="button" data-select-theme="dynamic">
-                <span class="theme-option__swatch theme-option__swatch--dynamic"></span>
-                <span class="theme-option__text"><strong>Živý les</strong><small>Podle aktuální kolekce</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="cinnamon-hearth">
-                <span class="theme-option__swatch theme-option__swatch--cinnamon"></span>
-                <span class="theme-option__text"><strong>Skořice a krb</strong><small>Hřejivý dřevěný ateliér</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="deep-forest">
-                <span class="theme-option__swatch theme-option__swatch--forest"></span>
-                <span class="theme-option__text"><strong>Hluboký hvozd</strong><small>Sytá smaragdová zeleň</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="warm-moss">
-                <span class="theme-option__swatch theme-option__swatch--moss"></span>
-                <span class="theme-option__text"><strong>Mech a dřevo</strong><small>Teplý přírodní olivový tón</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="spring-meadow">
-                <span class="theme-option__swatch theme-option__swatch--meadow"></span>
-                <span class="theme-option__text"><strong>Jarní mýtina</strong><small>Jemná šalvějová s kvítky</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="christmas-magic">
-                <span class="theme-option__swatch theme-option__swatch--christmas"></span>
-                <span class="theme-option__text"><strong>Vánoční světnička</strong><small>Sváteční smrková s vločkami</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="night-magic">
-                <span class="theme-option__swatch theme-option__swatch--night"></span>
-                <span class="theme-option__text"><strong>Lucerna v lese</strong><small>Tmavý večerní les se světluškami</small></span>
-            </button>
-        </div>
-    </div>
 
     <a href="#page-top" class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
         <i class="fas fa-arrow-up"></i>
@@ -332,6 +293,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/scripts.js?v=6"></script>
+    <script src="js/scripts.js?v=7"></script>
 </body>
 </html>

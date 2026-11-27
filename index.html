@@ -6,13 +6,13 @@
     <meta name="description" content="Jeskyňáčci – ručně plstěné postavičky, propisky, klíčenky a dekorace od Štěpánky Durychové. Každý kus je originál. Úsměv na tváři Jeskyňáček vytváří." />
     <title>Jeskyňáčci – Ručně plstěné originály | Štěpánka Durychová</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/season.js?v=7"></script>
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
     <link href="css/styles.css" rel="stylesheet" />
-    <link href="css/custom.css?v=6" rel="stylesheet" />
+    <link href="css/custom.css?v=7" rel="stylesheet" />
     <style>
         .ambient-bg { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; overflow: hidden !important; }
         .section-decor { position: absolute !important; inset: 0 !important; pointer-events: none !important; overflow: hidden !important; z-index: 0 !important; }
@@ -23,7 +23,7 @@
         #mainNav .navbar-nav .nav-item .nav-link { white-space: nowrap; padding: 0.55rem 0.65rem !important; font-size: 0.8rem !important; }
     </style>
 </head>
-<body id="page-top" data-theme-mode="dynamic" data-active-theme="workshop">
+<body id="page-top">
     <!-- Živé plynulé pozadí s parallax lesními a řemeslnými prvky -->
     <div class="ambient-bg" aria-hidden="true">
         <div class="ambient-bg__gradient"></div>
@@ -124,7 +124,7 @@
                 <span class="cozy-pin cozy-pin--br" aria-hidden="true"></span>
 
                 <div class="cozy-welcome__header">
-                    <img class="cozy-welcome__avatar" src="assets/img/mascot.png" alt="Jeskyňáček" />
+                    <img class="cozy-welcome__avatar" src="assets/img/mascot.png?v=7" alt="Jeskyňáček" />
                     <div class="cozy-welcome__title-wrap">
                         <span class="cozy-welcome__eyebrow"><i class="fas fa-mug-hot me-1"></i> Vítejte v mém vlněném ateliéru</span>
                         <h1 class="cozy-welcome__heading">Kousek pohádkového lesa u Vás doma</h1>
@@ -132,7 +132,7 @@
                 </div>
 
                 <p class="cozy-welcome__text">
-                    „Každá postavička, která mi projde pod rukama, si odnáší kousek lesního mechu, hebké ovčí vlny a radosti. Udělejte si pohodlí, vyberte si náladu stránky a nakoukněte do světa, kde ožívají Jeskyňáčci, skřítci i sváteční dekorace.“
+                    „Každá postavička, která mi projde pod rukama, si odnáší kousek lesního mechu, hebké ovčí vlny a radosti. Udělejte si pohodlí a nakoukněte do světa, kde ožívají Jeskyňáčci, skřítci i sváteční dekorace.“
                 </p>
                 <div class="cozy-welcome__signature">— Štěpánka Durychová</div>
 
@@ -143,19 +143,6 @@
                     <a href="velikonoce.html" class="cozy-shelf__pill"><i class="fas fa-seedling"></i> Jaro a Velikonoce</a>
                     <a href="vanoce.html" class="cozy-shelf__pill"><i class="fas fa-snowflake"></i> Vánoční kolekce</a>
                     <a href="o-mne.html" class="cozy-shelf__pill"><i class="fas fa-heart"></i> Příběh tvorby &amp; Dotazy</a>
-                </div>
-
-                <!-- Přímý přepínač atmosféry (Cozy Mood Bar) -->
-                <div class="cozy-mood-bar">
-                    <span class="cozy-mood-bar__label"><i class="fas fa-wand-magic-sparkles me-1"></i> Nálada ateliéru:</span>
-                    <div class="cozy-mood-bar__pills">
-                        <button type="button" class="cozy-mood-pill is-active" data-select-theme="dynamic">🌿 Živý les</button>
-                        <button type="button" class="cozy-mood-pill" data-select-theme="cinnamon-hearth">🕯️ Skořice a krb</button>
-                        <button type="button" class="cozy-mood-pill" data-select-theme="deep-forest">🌲 Hluboký hvozd</button>
-                        <button type="button" class="cozy-mood-pill" data-select-theme="warm-moss">🍂 Mech a dřevo</button>
-                        <button type="button" class="cozy-mood-pill" data-select-theme="christmas-magic">🎄 Vánoční světnička</button>
-                        <button type="button" class="cozy-mood-pill" data-select-theme="night-magic">🌙 Lucerna v lese</button>
-                    </div>
                 </div>
             </div>
 
@@ -325,7 +312,7 @@
     <div class="cta-band mt-5" data-theme="atelier">
         <div class="container">
             <div class="cta-card reveal">
-                <img class="cta-card__mascot" src="assets/img/mascot.png" alt="Maskot Jeskyňáček" loading="lazy" />
+                <img class="cta-card__mascot" src="assets/img/mascot.png?v=7" alt="Maskot Jeskyňáček" loading="lazy" />
                 <span class="cta-card__motto">„Úsměv na tváři Jeskyňáček vytváří“</span>
                 <p class="cta-card__label">Chcete vědět víc o mé tvorbě, nebo si rovnou objednat?</p>
                 <div class="cta-card__actions">
@@ -360,50 +347,11 @@
         </div>
     </footer>
 
-    <!-- Přepínač témat (Theme Switcher) v levém dolním rohu -->
-    <div class="theme-switcher" id="themeSwitcher">
-        <button class="theme-switcher__btn" id="themeSwitcherToggle" type="button" aria-expanded="false" aria-label="Změnit barevné téma stránky">
-            <i class="fas fa-palette"></i>
-            <span class="theme-switcher__label" id="currentThemeLabel">Živý les</span>
-        </button>
-        <div class="theme-switcher__menu" id="themeSwitcherMenu" role="menu" aria-label="Výběr barevného tématu">
-            <div class="theme-switcher__header">Barevná atmosféra</div>
-            <button class="theme-option is-active" type="button" data-select-theme="dynamic">
-                <span class="theme-option__swatch theme-option__swatch--dynamic"></span>
-                <span class="theme-option__text"><strong>Živý les</strong><small>Plynule se mění podle sekce</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="cinnamon-hearth">
-                <span class="theme-option__swatch theme-option__swatch--cinnamon"></span>
-                <span class="theme-option__text"><strong>Skořice a krb</strong><small>Hřejivý dřevěný ateliér</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="deep-forest">
-                <span class="theme-option__swatch theme-option__swatch--forest"></span>
-                <span class="theme-option__text"><strong>Hluboký hvozd</strong><small>Sytá smaragdová zeleň</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="warm-moss">
-                <span class="theme-option__swatch theme-option__swatch--moss"></span>
-                <span class="theme-option__text"><strong>Mech a dřevo</strong><small>Teplý přírodní olivový tón</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="spring-meadow">
-                <span class="theme-option__swatch theme-option__swatch--meadow"></span>
-                <span class="theme-option__text"><strong>Jarní mýtina</strong><small>Jemná šalvějová s kvítky</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="christmas-magic">
-                <span class="theme-option__swatch theme-option__swatch--christmas"></span>
-                <span class="theme-option__text"><strong>Vánoční světnička</strong><small>Sváteční smrková s vločkami</small></span>
-            </button>
-            <button class="theme-option" type="button" data-select-theme="night-magic">
-                <span class="theme-option__swatch theme-option__swatch--night"></span>
-                <span class="theme-option__text"><strong>Lucerna v lese</strong><small>Tmavý večerní les se světluškami</small></span>
-            </button>
-        </div>
-    </div>
-
     <a href="#page-top" class="back-to-top" id="backToTop" aria-label="Zpět nahoru">
         <i class="fas fa-arrow-up"></i>
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/scripts.js?v=6"></script>
+    <script src="js/scripts.js?v=7"></script>
 </body>
 </html>

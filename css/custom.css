@@ -6,27 +6,30 @@
 :root {
     --j-green: #6ea368;        /* příjemnější, sytější mechově zelená */
     --j-olive: #68823b;        /* přírodní olivová */
-    --j-green-dark: #34612c;   /* barva tlačítek */
+    --j-green-dark: #386b2e;   /* barva tlačítek a akcentů */
     --j-forest: #173013;       /* tmavá lesní – nadpisy, navbar */
     --j-ink: #253020;          /* běžný text v kartách */
-    --j-cream: #fbf5e8;        /* „vlněná“ krémová pro karty (jemnější pro oči) */
-    --j-cream-edge: #e8dcc2;
+    --j-cream: #fbf6ea;        /* „vlněná“ krémová pro karty (jemnější pro oči) */
+    --j-cream-edge: #e9dec4;
+    --j-nav-bg: rgba(24, 52, 20, 0.93);
+    --j-nav-accent: #c9f5c4;
+    --j-footer-bg: rgba(18, 38, 14, 0.76);
     --j-radius: 20px;
     --j-shadow: 0 12px 30px rgba(15, 34, 12, 0.22);
     --j-shadow-hover: 0 20px 44px rgba(15, 34, 12, 0.34);
     --j-hand: "Caveat", "Segoe Script", cursive;
 
-    /* Plynule interpolované RGB hodnoty pozadí (řízené ze scripts.js bez skoků) */
-    --bg-top-rgb: 92, 140, 86;
-    --bg-mid-rgb: 82, 128, 76;
-    --bg-bottom-rgb: 74, 118, 68;
-    --bg-glow-rgb: 165, 212, 145;
-    --spotlight-rgba: rgba(235, 248, 210, 0.12);
+    /* Výchozí sezónní paleta pozadí (Jaro – svěží jarní mýtina) */
+    --bg-top-rgb: 102, 148, 88;
+    --bg-mid-rgb: 88, 134, 78;
+    --bg-bottom-rgb: 76, 118, 68;
+    --bg-glow-rgb: 210, 232, 155;
+    --spotlight-rgba: rgba(245, 252, 215, 0.14);
 
     /* Barvy nadpisů a ilustrací na pozadí */
-    --section-heading-color: #142a10;
+    --section-heading-color: #13290f;
     --section-subheading-color: #1c3817;
-    --section-tag-bg: rgba(251, 245, 232, 0.88);
+    --section-tag-bg: rgba(251, 246, 234, 0.9);
     --section-tag-color: #2d5726;
     --decor-color: #162e12;
     --decor-opacity: 0.22;
@@ -34,98 +37,129 @@
     --scenery-opacity: 0.16;
 
     /* Útulné rámování sekcí (Cozy Felt Board) a teplá viněta */
-    --cozy-board-bg: rgba(251, 245, 232, 0.18);
-    --cozy-board-border: rgba(251, 245, 232, 0.48);
-    --vignette-color: rgba(15, 32, 12, 0.26);
+    --cozy-board-bg: rgba(251, 246, 234, 0.2);
+    --cozy-board-border: rgba(251, 246, 234, 0.5);
+    --vignette-color: rgba(15, 32, 12, 0.24);
     --fairy-light: #ffe89e;
 
     /* jemné zrno, aby plochy působily jako plsť a ne jako plast */
     --j-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
 }
 
-/* 1. Skořice a krb (Teplý dřevěný ateliér / Cozy Hygge) */
-body[data-theme-mode="cinnamon-hearth"] {
+/* 1. Jaro (březen – květen): Svěží jarní mýtina s kvítky */
+html[data-season="spring"] {
+    --bg-top-rgb: 102, 148, 88;
+    --bg-mid-rgb: 88, 134, 78;
+    --bg-bottom-rgb: 76, 118, 68;
+    --bg-glow-rgb: 210, 232, 155;
+    --spotlight-rgba: rgba(245, 252, 215, 0.14);
+    --j-cream: #fbf6ea;
+    --j-cream-edge: #e9dec4;
+    --j-green-dark: #386b2e;
+    --j-forest: #173013;
+    --j-ink: #253020;
+    --j-nav-bg: rgba(24, 52, 20, 0.93);
+    --j-nav-accent: #c9f5c4;
+    --j-footer-bg: rgba(18, 38, 14, 0.76);
+    --section-heading-color: #13290f;
+    --section-subheading-color: #1c3817;
+    --section-tag-bg: rgba(251, 246, 234, 0.9);
+    --section-tag-color: #2d5726;
+    --decor-color: #162e12;
+    --decor-opacity: 0.22;
+    --scenery-color: #152d11;
+    --scenery-opacity: 0.16;
+    --cozy-board-bg: rgba(251, 246, 234, 0.2);
+    --cozy-board-border: rgba(251, 246, 234, 0.5);
+    --vignette-color: rgba(15, 32, 12, 0.24);
+    --fairy-light: #ffe89e;
+}
+
+/* 2. Léto (červen – srpen): Prosluněný hluboký les se světluškami */
+html[data-season="summer"] {
+    --bg-top-rgb: 54, 96, 52;
+    --bg-mid-rgb: 46, 84, 45;
+    --bg-bottom-rgb: 36, 68, 36;
+    --bg-glow-rgb: 168, 212, 122;
+    --spotlight-rgba: rgba(255, 240, 175, 0.14);
+    --j-cream: #fcf6e8;
+    --j-cream-edge: #e8dbb8;
+    --j-green-dark: #2f5e29;
+    --j-forest: #142b11;
+    --j-ink: #242f1f;
+    --j-nav-bg: rgba(18, 42, 16, 0.94);
+    --j-nav-accent: #d3f7c8;
+    --j-footer-bg: rgba(12, 28, 10, 0.78);
+    --section-heading-color: #f6fbef;
+    --section-subheading-color: #dff0d4;
+    --section-tag-bg: rgba(20, 44, 17, 0.58);
+    --section-tag-color: #e4f7da;
+    --decor-color: #dff4d4;
+    --decor-opacity: 0.18;
+    --scenery-color: #cfecc4;
+    --scenery-opacity: 0.14;
+    --cozy-board-bg: rgba(16, 36, 14, 0.24);
+    --cozy-board-border: rgba(223, 240, 212, 0.34);
+    --vignette-color: rgba(8, 22, 8, 0.36);
+    --fairy-light: #ffe58f;
+}
+
+/* 3. Podzim (září – listopad): Hřejivá skořice, kaštany a padající listí */
+html[data-season="autumn"] {
+    --bg-top-rgb: 102, 68, 46;
+    --bg-mid-rgb: 86, 56, 38;
+    --bg-bottom-rgb: 68, 44, 30;
+    --bg-glow-rgb: 242, 184, 106;
+    --spotlight-rgba: rgba(255, 212, 145, 0.13);
     --j-cream: #fdf5e6;
     --j-cream-edge: #ebd8bd;
-    --j-green-dark: #874627;
+    --j-green-dark: #8c4824;
     --j-forest: #3a1f11;
     --j-ink: #2f2017;
+    --j-nav-bg: rgba(46, 25, 14, 0.94);
+    --j-nav-accent: #f7d89c;
+    --j-footer-bg: rgba(34, 18, 10, 0.8);
     --section-heading-color: #fdf5e6;
-    --section-subheading-color: #f3dec2;
-    --section-tag-bg: rgba(58, 31, 17, 0.55);
+    --section-subheading-color: #f4dfc0;
+    --section-tag-bg: rgba(58, 31, 17, 0.62);
     --section-tag-color: #fbe5c8;
     --decor-color: #f5dfc3;
     --decor-opacity: 0.18;
     --scenery-color: #ebd0ae;
     --scenery-opacity: 0.14;
-    --cozy-board-bg: rgba(42, 22, 12, 0.22);
-    --cozy-board-border: rgba(253, 245, 230, 0.35);
+    --cozy-board-bg: rgba(42, 22, 12, 0.24);
+    --cozy-board-border: rgba(253, 245, 230, 0.36);
     --vignette-color: rgba(28, 13, 6, 0.38);
     --fairy-light: #ffd27d;
 }
 
-/* 2. Hluboký hvozd (Smaragdový mech) */
-body[data-theme-mode="deep-forest"] {
-    --section-heading-color: #f4faef;
-    --section-subheading-color: #d7eccf;
-    --section-tag-bg: rgba(23, 48, 19, 0.55);
-    --section-tag-color: #d9f2d0;
-    --decor-color: #d8f2ce;
-    --decor-opacity: 0.18;
-    --scenery-color: #ccebc2;
-    --scenery-opacity: 0.14;
-    --cozy-board-bg: rgba(16, 36, 14, 0.22);
-    --cozy-board-border: rgba(215, 236, 207, 0.32);
-    --vignette-color: rgba(8, 20, 8, 0.36);
-}
-
-/* 3. Mech a dřevo (Teplý přírodní olivový tón) */
-body[data-theme-mode="warm-moss"] {
-    --j-cream: #fcf5e6;
-    --j-green-dark: #58692e;
-    --j-forest: #273011;
-    --cozy-board-bg: rgba(252, 245, 230, 0.2);
-    --cozy-board-border: rgba(252, 245, 230, 0.45);
-    --vignette-color: rgba(26, 32, 10, 0.28);
-}
-
-/* 4. Vánoční světnička (Sváteční jedle, vínová a zlatá světýlka) */
-body[data-theme-mode="christmas-magic"] {
-    --j-cream: #fcf6ea;
+/* 4. Zima (prosinec – únor): Sváteční smrkový les, hvězdičky a sněžení */
+html[data-season="winter"] {
+    --bg-top-rgb: 38, 72, 52;
+    --bg-mid-rgb: 30, 58, 44;
+    --bg-bottom-rgb: 22, 46, 36;
+    --bg-glow-rgb: 205, 228, 220;
+    --spotlight-rgba: rgba(225, 244, 255, 0.12);
+    --j-cream: #fcf7ee;
+    --j-cream-edge: #e4dccb;
     --j-green-dark: #822626;
-    --j-forest: #1b3620;
-    --section-heading-color: #fdf8ee;
-    --section-subheading-color: #f5e2b8;
-    --section-tag-bg: rgba(130, 38, 38, 0.72);
-    --section-tag-color: #fff6e5;
-    --decor-color: #f5e6c4;
-    --decor-opacity: 0.2;
-    --scenery-color: #d4ebd0;
+    --j-forest: #193224;
+    --j-ink: #222c24;
+    --j-nav-bg: rgba(18, 38, 28, 0.94);
+    --j-nav-accent: #f5e2b8;
+    --j-footer-bg: rgba(13, 28, 21, 0.8);
+    --section-heading-color: #fdf9f0;
+    --section-subheading-color: #f3e2be;
+    --section-tag-bg: rgba(130, 38, 38, 0.76);
+    --section-tag-color: #fff6e8;
+    --decor-color: #e8f2ec;
+    --decor-opacity: 0.18;
+    --scenery-color: #d4ebe2;
     --scenery-opacity: 0.15;
-    --cozy-board-bg: rgba(15, 36, 20, 0.26);
-    --cozy-board-border: rgba(245, 226, 184, 0.38);
-    --vignette-color: rgba(8, 22, 12, 0.4);
+    --cozy-board-bg: rgba(14, 34, 24, 0.28);
+    --cozy-board-border: rgba(243, 226, 190, 0.38);
+    --vignette-color: rgba(8, 20, 14, 0.42);
     --fairy-light: #ffdf85;
-}
-
-/* 5. Lucerna v lese (Noční pohádka) */
-body[data-theme-mode="night-magic"] {
-    --j-cream: #f3e8d2;
-    --j-cream-edge: #dfd0b4;
-    --j-green-dark: #3b6333;
-    --j-forest: #192e16;
-    --section-heading-color: #f5ebd6;
-    --section-subheading-color: #e0cfa9;
-    --section-tag-bg: rgba(15, 32, 13, 0.65);
-    --section-tag-color: #e6d4ad;
-    --decor-color: #d4c49e;
-    --decor-opacity: 0.15;
-    --scenery-color: #9ed490;
-    --scenery-opacity: 0.12;
-    --cozy-board-bg: rgba(10, 20, 10, 0.34);
-    --cozy-board-border: rgba(224, 207, 169, 0.26);
-    --vignette-color: rgba(4, 10, 4, 0.52);
-    --fairy-light: #ffd479;
 }
 
 html {
@@ -290,7 +324,7 @@ footer.footer {
 #mainNav.navbar-shrink {
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
-    background-color: rgba(23, 48, 19, 0.93) !important;
+    background-color: var(--j-nav-bg) !important;
     background-image: none;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -331,7 +365,7 @@ footer.footer {
     left: 0.65rem;
     right: 0.65rem;
     bottom: 0.25rem;
-    border-bottom: 2px dashed #a7e3a2;
+    border-bottom: 2px dashed var(--j-nav-accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
@@ -339,7 +373,7 @@ footer.footer {
 
 #mainNav .navbar-nav .nav-item .nav-link:hover,
 #mainNav .navbar-nav .nav-item .nav-link.active {
-    color: #c9f5c4 !important;
+    color: var(--j-nav-accent) !important;
 }
 
 #mainNav .navbar-nav .nav-item .nav-link:hover::after,
@@ -349,7 +383,7 @@ footer.footer {
 
 #mainNav .navbar-toggler {
     color: #fff;
-    background-color: rgba(23, 48, 19, 0.82);
+    background-color: var(--j-nav-bg);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
     padding: 0.6rem 1.1rem;
@@ -360,7 +394,7 @@ footer.footer {
     #mainNav .navbar-collapse {
         margin-top: 0.75rem;
         padding: 0.5rem 1rem;
-        background-color: rgba(23, 48, 19, 0.96);
+        background-color: var(--j-nav-bg);
         border-radius: var(--j-radius);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     }
@@ -595,9 +629,7 @@ header.masthead::after {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.55rem;
-    margin-bottom: 1.4rem;
-    padding-bottom: 1.3rem;
-    border-bottom: 1.5px dashed rgba(104, 130, 59, 0.32);
+    margin-bottom: 0;
 }
 
 .cozy-shelf__pill {
@@ -631,52 +663,6 @@ header.masthead::after {
 
 .cozy-shelf__pill:hover i {
     color: #fff;
-}
-
-/* Přímý přepínač nálady (Cozy Mood Bar) */
-.cozy-mood-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-}
-
-.cozy-mood-bar__label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--j-forest);
-}
-
-.cozy-mood-bar__pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem;
-}
-
-.cozy-mood-pill {
-    padding: 0.35rem 0.8rem;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--j-forest);
-    background: #efe6d0;
-    border: 1.5px solid transparent;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.cozy-mood-pill:hover {
-    transform: translateY(-1px);
-    border-color: var(--j-green-dark);
-}
-
-.cozy-mood-pill.is-active {
-    color: #fff;
-    background: var(--j-green-dark);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
 .decor-svg {
@@ -1229,9 +1215,14 @@ section.page-section h3.section-subheading {
 }
 
 .btn-primary {
-    --bs-btn-hover-bg: #264920;
-    --bs-btn-hover-border-color: #264920;
-    --bs-btn-active-bg: #264920;
+    --bs-btn-bg: var(--j-green-dark);
+    --bs-btn-border-color: var(--j-green-dark);
+    --bs-btn-hover-bg: var(--j-forest);
+    --bs-btn-hover-border-color: var(--j-forest);
+    --bs-btn-active-bg: var(--j-forest);
+    --bs-btn-active-border-color: var(--j-forest);
+    --bs-btn-disabled-bg: var(--j-green-dark);
+    --bs-btn-disabled-border-color: var(--j-green-dark);
     --bs-btn-focus-shadow-rgb: 52, 97, 44;
 }
 
@@ -1297,7 +1288,7 @@ section#contact > .container {
 }
 
 section#contact h2.section-heading {
-    color: #a3e09d;
+    color: var(--j-nav-accent);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
@@ -1345,7 +1336,7 @@ section#contact form#contactForm ::-webkit-input-placeholder {
 .footer {
     font-size: 0.9rem;
     color: #e8f5e4;
-    background-color: rgba(15, 32, 12, 0.72);
+    background-color: var(--j-footer-bg);
     border-top: 2px dashed rgba(251, 245, 232, 0.35);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -1358,7 +1349,7 @@ section#contact form#contactForm ::-webkit-input-placeholder {
 }
 
 .footer a.footer-link:hover {
-    color: #a3e09d;
+    color: var(--j-nav-accent);
 }
 
 .footer .btn-social {
@@ -1371,171 +1362,6 @@ section#contact form#contactForm ::-webkit-input-placeholder {
 .footer .btn-social:hover {
     color: #fff;
     transform: translateY(-3px) rotate(-6deg);
-}
-
-/* --------------------------------------------------------------------------
-   Přepínač barevného tématu (Theme Switcher)
-   -------------------------------------------------------------------------- */
-.theme-switcher {
-    position: fixed;
-    left: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 1035;
-}
-
-.theme-switcher__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.65rem 1.1rem;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--j-forest);
-    background: var(--j-cream);
-    border: 2px dashed rgba(52, 97, 44, 0.6);
-    border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(10, 24, 8, 0.32);
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.theme-switcher__btn:hover {
-    transform: translateY(-2px);
-    background: #fff;
-    box-shadow: 0 12px 28px rgba(10, 24, 8, 0.4);
-}
-
-.theme-switcher__btn i {
-    font-size: 1rem;
-    color: var(--j-green-dark);
-}
-
-.theme-switcher__menu {
-    position: absolute;
-    left: 0;
-    bottom: calc(100% + 0.65rem);
-    width: 255px;
-    padding: 0.75rem;
-    background: var(--j-cream);
-    border: 2px dashed rgba(104, 130, 59, 0.55);
-    border-radius: 18px;
-    box-shadow: 0 18px 42px rgba(10, 24, 8, 0.38);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px) scale(0.96);
-    transform-origin: bottom left;
-    transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.theme-switcher.is-open .theme-switcher__menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-}
-
-.theme-switcher__header {
-    padding: 0.2rem 0.5rem 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--j-green-dark);
-    border-bottom: 1px dashed rgba(104, 130, 59, 0.35);
-    margin-bottom: 0.4rem;
-}
-
-.theme-option {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    width: 100%;
-    padding: 0.5rem 0.6rem;
-    text-align: left;
-    background: transparent;
-    border: 1.5px solid transparent;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.theme-option:hover {
-    background: rgba(110, 163, 104, 0.14);
-}
-
-.theme-option.is-active {
-    background: rgba(52, 97, 44, 0.12);
-    border-color: rgba(52, 97, 44, 0.45);
-}
-
-.theme-option__swatch {
-    flex-shrink: 0;
-    width: 1.7rem;
-    height: 1.7rem;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-}
-
-.theme-option__swatch--dynamic {
-    background: linear-gradient(135deg, #63965d 0%, #4b7d49 50%, #7aa366 100%);
-}
-
-.theme-option__swatch--cinnamon {
-    background: linear-gradient(135deg, #8c4c2b 0%, #543522 100%);
-}
-
-.theme-option__swatch--forest {
-    background: linear-gradient(135deg, #3c6939 0%, #264724 100%);
-}
-
-.theme-option__swatch--moss {
-    background: linear-gradient(135deg, #6d854c 0%, #526638 100%);
-}
-
-.theme-option__swatch--meadow {
-    background: linear-gradient(135deg, #74a66a 0%, #5c8c54 100%);
-}
-
-.theme-option__swatch--christmas {
-    background: linear-gradient(135deg, #2d5e3e 0%, #8c2d2d 100%);
-}
-
-.theme-option__swatch--night {
-    background: linear-gradient(135deg, #1d361b 0%, #0f1f0e 100%);
-}
-
-.theme-option__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
-.theme-option__text strong {
-    font-size: 0.82rem;
-    color: var(--j-forest);
-}
-
-.theme-option__text small {
-    font-size: 0.7rem;
-    color: #5b6953;
-    margin-top: 0.1rem;
-}
-
-@media (max-width: 575.98px) {
-    .theme-switcher {
-        left: 0.85rem;
-        bottom: 0.85rem;
-    }
-    .theme-switcher__label {
-        display: none;
-    }
-    .theme-switcher__btn {
-        width: 3rem;
-        height: 3rem;
-        padding: 0;
-        justify-content: center;
-    }
 }
 
 /* --------------------------------------------------------------------------
